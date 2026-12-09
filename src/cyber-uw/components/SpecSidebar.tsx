@@ -86,12 +86,14 @@ export function SpecSidebar({
 
   if (caseOpen) {
     return (
-      <aside className="spec-sidebar spec-sidebar--journey">
+      <aside className="spec-sidebar spec-sidebar--journey" aria-label="Case progress">
         <div className="spec-home__brand">
           <BirlasoftLogo />
         </div>
-        <nav aria-label="Case journey" className="spec-sidebar__journey-nav">
-          <p className="stage-journey__heading">Progress Tracker</p>
+        <nav aria-label="Case stages" className="spec-sidebar__journey-nav">
+          <p className="stage-journey__heading" id="stage-journey-heading">
+            Stages
+          </p>
           <StageJourneyStepper journeyStep={journeyStep} onJourney={onJourney} />
         </nav>
       </aside>
@@ -99,92 +101,104 @@ export function SpecSidebar({
   }
 
   return (
-    <aside className="spec-sidebar">
-        <div className="spec-home__brand">
-          <BirlasoftLogo />
-        </div>
-        <nav aria-label="Dashboard">
+    <aside className="spec-sidebar" aria-label="Console">
+      <div className="spec-home__brand">
+        <BirlasoftLogo />
+      </div>
+      <nav aria-label="Console">
         <button
           type="button"
           className={`spec-nav__item${onList && queue === 'all' ? ' spec-nav__item--parent' : ''}`}
+          aria-current={onList && queue === 'all' ? 'page' : undefined}
           onClick={() => onQueue('all')}
         >
-          <LayoutDashboard size={16} />
+          <LayoutDashboard size={16} aria-hidden />
           Dashboard
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'new' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'new' ? 'page' : undefined}
           onClick={() => onQueue('new')}
         >
-          <ClipboardList size={14} />
+          <ClipboardList size={14} aria-hidden />
           <span>New Submissions</span>
-          <em>{newSubmissions}</em>
+          <em aria-label={`${newSubmissions} new`}>{newSubmissions}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'progress' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'progress' ? 'page' : undefined}
           onClick={() => onQueue('progress')}
         >
-          <ListChecks size={14} />
+          <ListChecks size={14} aria-hidden />
           <span>In progress</span>
-          <em>{inProgress}</em>
+          <em aria-label={`${inProgress} in progress`}>{inProgress}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'referred' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'referred' ? 'page' : undefined}
           onClick={() => onQueue('referred')}
         >
-          <ShieldAlert size={14} />
+          <ShieldAlert size={14} aria-hidden />
           <span>Referred</span>
-          <em>{referred}</em>
+          <em aria-label={`${referred} referred`}>{referred}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'awaitingBroker' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'awaitingBroker' ? 'page' : undefined}
           onClick={() => onQueue('awaitingBroker')}
         >
-          <ClipboardCheck size={14} />
+          <ClipboardCheck size={14} aria-hidden />
           <span>Broker Follow-up</span>
-          <em>{awaitingBroker}</em>
+          <em aria-label={`${awaitingBroker} awaiting broker`}>{awaitingBroker}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'decisionReady' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'decisionReady' ? 'page' : undefined}
           onClick={() => onQueue('decisionReady')}
         >
-          <Scale size={14} />
+          <Scale size={14} aria-hidden />
           <span>Decision-ready</span>
-          <em>{decisionReady}</em>
+          <em aria-label={`${decisionReady} decision-ready`}>{decisionReady}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__sub${onList && queue === 'declined' ? ' spec-nav__sub--active' : ''}`}
+          aria-current={onList && queue === 'declined' ? 'page' : undefined}
           onClick={() => onQueue('declined')}
         >
-          <XCircle size={14} />
+          <XCircle size={14} aria-hidden />
           <span>Declined</span>
-          <em>{declined}</em>
+          <em aria-label={`${declined} declined`}>{declined}</em>
         </button>
         <button
           type="button"
           className={`spec-nav__item${shellView === 'insights' ? ' spec-nav__item--parent' : ''}`}
+          aria-current={shellView === 'insights' ? 'page' : undefined}
           onClick={() => onNavigate('insights')}
         >
-          <FileBarChart size={16} />
+          <FileBarChart size={16} aria-hidden />
           Reports
         </button>
-        <button type="button" className="spec-nav__item" onClick={() => onNavigate('referrals')}>
-          <Bell size={16} />
+        <button
+          type="button"
+          className={`spec-nav__item${shellView === 'referrals' ? ' spec-nav__item--parent' : ''}`}
+          aria-current={shellView === 'referrals' ? 'page' : undefined}
+          onClick={() => onNavigate('referrals')}
+        >
+          <Bell size={16} aria-hidden />
           <span>Notifications</span>
-          <em>{openReferrals}</em>
+          <em aria-label={`${openReferrals} open notifications`}>{openReferrals}</em>
         </button>
       </nav>
     </aside>
   )
 }
 
-/** Keep helper available for any leftover callers. */
 export function queueCountLabel(status: ReturnType<typeof submissionStatus>) {
   return status
 }

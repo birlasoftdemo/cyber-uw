@@ -207,7 +207,13 @@ function buildRiskRows(cases: CyberCase[]): RiskRow[] {
   )
 }
 
-function Donut({ slices }: { slices: { color: string; value: number }[] }) {
+function Donut({
+  slices,
+  label,
+}: {
+  slices: { color: string; value: number; name?: string }[]
+  label: string
+}) {
   const total = slices.reduce((sum, slice) => sum + slice.value, 0)
   const radius = 42
   const circumference = 2 * Math.PI * radius
@@ -223,9 +229,21 @@ function Donut({ slices }: { slices: { color: string; value: number }[] }) {
             cursor += length
             return ring
           })
+  const summary =
+    total === 0
+      ? 'No data'
+      : slices
+          .filter((slice) => slice.value > 0)
+          .map((slice) => `${slice.name ?? 'Segment'} ${slice.value}`)
+          .join(', ')
 
   return (
-    <svg className="rpt-donut" viewBox="0 0 120 120" aria-hidden>
+    <svg
+      className="rpt-donut"
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label={`${label}. ${summary}.`}
+    >
       {rings.map((ring) => (
         <circle
           key={`${ring.color}-${ring.offset}`}
@@ -238,6 +256,7 @@ function Donut({ slices }: { slices: { color: string; value: number }[] }) {
           strokeDasharray={ring.dash}
           strokeDashoffset={ring.offset}
           transform="rotate(-90 60 60)"
+          aria-hidden
         />
       ))}
     </svg>
@@ -339,44 +358,77 @@ export function ReportsDashboard({
   return (
     <div className="rpt-page">
       <div className="rpt-tabs" role="tablist" aria-label="Reports">
-        <button type="button" role="tab" aria-selected={tab === 'dashboard'} onClick={() => setTab('dashboard')}>
+        <button
+          type="button"
+          id="rpt-tab-dashboard"
+          role="tab"
+          aria-selected={tab === 'dashboard'}
+          aria-controls="rpt-panel-dashboard"
+          tabIndex={tab === 'dashboard' ? 0 : -1}
+          onClick={() => setTab('dashboard')}
+        >
           Dashboard
         </button>
-        <button type="button" role="tab" aria-selected={tab === 'risks'} onClick={() => setTab('risks')}>
-          Risks <em>{riskRows.length}</em>
+        <button
+          type="button"
+          id="rpt-tab-risks"
+          role="tab"
+          aria-selected={tab === 'risks'}
+          aria-controls="rpt-panel-risks"
+          tabIndex={tab === 'risks' ? 0 : -1}
+          onClick={() => setTab('risks')}
+        >
+          Risks <em aria-label={`${riskRows.length} risks`}>{riskRows.length}</em>
         </button>
-        <button type="button" role="tab" aria-selected={tab === 'tasks'} onClick={() => setTab('tasks')}>
-          Tasks <em>{openTasks.length}</em>
+        <button
+          type="button"
+          id="rpt-tab-tasks"
+          role="tab"
+          aria-selected={tab === 'tasks'}
+          aria-controls="rpt-panel-tasks"
+          tabIndex={tab === 'tasks' ? 0 : -1}
+          onClick={() => setTab('tasks')}
+        >
+          Tasks <em aria-label={`${openTasks.length} tasks`}>{openTasks.length}</em>
         </button>
       </div>
 
       {tab === 'dashboard' ? (
-        <div className="rpt-grid">
+        <div className="rpt-grid" id="rpt-panel-dashboard" role="tabpanel" aria-labelledby="rpt-tab-dashboard">
           <section className="rpt-card">
             <h2>Quick Stats</h2>
             <div className="rpt-stat">
               <strong>{createdToday}</strong>
-              <span>No. of Submissions created today</span>
+              <span>Submissions created today</span>
             </div>
             <div className="rpt-stat">
               <strong>{received}</strong>
-              <span>No. of items at &apos;Submission Received&apos;</span>
+              <span>At Submission Received</span>
             </div>
           </section>
           <section className="rpt-card">
-            <h2>Task In Progress</h2>
+            <h2>Tasks in progress</h2>
             <div className="rpt-chart">
-              <Donut slices={TASKS.map((task) => ({ color: task.color, value: tasks[task.id] }))} />
+              <Donut
+                label="Tasks in progress"
+                slices={TASKS.map((task) => ({
+                  color: task.color,
+                  value: tasks[task.id],
+                  name: task.label,
+                }))}
+              />
               <Legend rows={TASKS.map((task) => ({ label: task.label, color: task.color, value: tasks[task.id] }))} />
             </div>
           </section>
           <section className="rpt-card">
-            <h2>Submission Statuses</h2>
+            <h2>Submission statuses</h2>
             <div className="rpt-chart">
               <Donut
+                label="Submission statuses"
                 slices={STATUSES.map((status) => ({
                   color: status.color,
                   value: statusCounts.get(status.id) ?? 0,
+                  name: status.label,
                 }))}
               />
               <Legend
@@ -392,7 +444,7 @@ export function ReportsDashboard({
       ) : null}
 
       {tab === 'risks' ? (
-        <section className="rpt-card rpt-risks">
+        <section className="rpt-card rpt-risks" id="rpt-panel-risks" role="tabpanel" aria-labelledby="rpt-tab-risks">
           <div className="rpt-filters">
             <label className="rpt-filter">
               <span>Line of Business</span>
@@ -549,7 +601,7 @@ export function ReportsDashboard({
       ) : null}
 
       {tab === 'tasks' ? (
-        <section className="rpt-card rpt-list">
+        <section className="rpt-card rpt-list" id="rpt-panel-tasks" role="tabpanel" aria-labelledby="rpt-tab-tasks">
           <h2>Tasks</h2>
           {openTasks.length === 0 ? <p>No open tasks.</p> : null}
           <ul>

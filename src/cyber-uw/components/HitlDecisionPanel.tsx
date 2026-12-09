@@ -117,8 +117,8 @@ export function HitlDecisionPanel({ c, onDecide }: Props) {
               value={rationale}
               onChange={(e) => setRationale(e.target.value)}
               rows={3}
-              placeholder="Explain why you are overriding the AI recommendation or accepting a material exception…"
-              aria-required
+              placeholder="Why this decision differs from the recommendation, or why a material exception is accepted."
+              aria-required="true"
             />
             {rationale.trim().length > 0 && rationale.trim().length < 8 ? (
               <small>Enter at least 8 characters.</small>

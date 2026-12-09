@@ -29,7 +29,7 @@ const STATUS_COLORS: Record<SubmissionStatus, string> = {
   New: '#1a85ff',
   Processing: '#32c58b',
   'Broker Follow-up': '#f5b942',
-  'Under Review': '#7c6bf0',
+  'Under Review': '#1b1564',
   Referred: '#ff6c54',
   Approved: '#3c923c',
   Declined: '#af2922',
@@ -124,7 +124,7 @@ export function CasesHome({
       <div className="spec-home__main">
         <header className="spec-home__top">
           <label className="spec-home__search">
-            <Search size={16} />
+            <Search size={16} aria-hidden />
             <input
               value={query}
               onChange={(e) => {
@@ -132,12 +132,12 @@ export function CasesHome({
                 setPage(0)
               }}
               placeholder="Search"
-              aria-label="Search"
+              aria-label="Search submissions"
             />
           </label>
           <div className="spec-home__tools">
-            <button type="button" className="spec-home__tool" aria-label="Home" onClick={clearAll}>
-              <Home size={18} />
+            <button type="button" className="spec-home__tool" aria-label="Clear filters and show all" onClick={clearAll}>
+              <Home size={18} aria-hidden />
             </button>
             <NotificationMenu onSelect={(id) => onSelect(id)} />
             <HeaderUserMenu tone="dark" />
@@ -165,22 +165,22 @@ export function CasesHome({
         <section className="spec-board">
           <div className="spec-board__tools">
             <label className="spec-board__search">
-              <Search size={15} />
+              <Search size={15} aria-hidden />
               <input
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
                   setPage(0)
                 }}
-                placeholder="Search By Insured, Broker or UMR No."
+                placeholder="Search by insured, broker, or UMR"
                 aria-label="Search by insured, broker, or UMR"
               />
             </label>
-            <button type="button" className="spec-board__filter" aria-label="Filters">
-              <Funnel size={16} />
+            <button type="button" className="spec-board__filter" aria-label="Filters" disabled>
+              <Funnel size={16} aria-hidden />
             </button>
             <button type="button" className="spec-board__clear" onClick={clearAll}>
-              × Clear Filter
+              Clear filters
             </button>
             <div className="spec-board__actions">
               <div className="spec-board__views" role="group" aria-label="View type">
@@ -191,7 +191,7 @@ export function CasesHome({
                   aria-pressed={!listView}
                   onClick={() => setListView(false)}
                 >
-                  <Columns2 size={16} />
+                  <Columns2 size={16} aria-hidden />
                 </button>
                 <button
                   type="button"
@@ -200,19 +200,19 @@ export function CasesHome({
                   aria-pressed={listView}
                   onClick={() => setListView(true)}
                 >
-                  <List size={16} />
+                  <List size={16} aria-hidden />
                 </button>
               </div>
               <button type="button" className="spec-board__new" onClick={onNew}>
                 New Submission
               </button>
-              <button type="button" className="spec-board__more" aria-label="More">
-                <MoreHorizontal size={16} />
+              <button type="button" className="spec-board__more" aria-label="More actions" disabled>
+                <MoreHorizontal size={16} aria-hidden />
               </button>
             </div>
           </div>
 
-          <div className="spec-tabs" role="tablist">
+          <div className="spec-tabs" role="tablist" aria-label="Submission views">
             {(
               [
                 ['all', 'All Submissions', cases.length],
@@ -232,25 +232,29 @@ export function CasesHome({
               <button
                 key={id}
                 type="button"
+                id={`submissions-tab-${id}`}
                 role="tab"
                 aria-selected={tab === id}
+                aria-controls="submissions-panel"
+                tabIndex={tab === id ? 0 : -1}
                 className={`spec-tabs__tab${tab === id ? ' spec-tabs__tab--active' : ''}`}
                 onClick={() => {
                   setTab(id)
                   setPage(0)
                 }}
               >
-                {label} <span>{count}</span>
+                {label} <span aria-label={`${count} items`}>{count}</span>
               </button>
             ))}
           </div>
 
           {listView ? (
-            <div className="spec-table-wrap">
+            <div className="spec-table-wrap" id="submissions-panel" role="tabpanel" aria-labelledby={`submissions-tab-${tab}`}>
               <table className="spec-table">
+                <caption className="sr-only">Submissions in the current queue and view</caption>
                 <thead>
                   <tr>
-                    <th>
+                    <th scope="col">
                       <input
                         type="checkbox"
                         aria-label="Select all on page"
@@ -264,12 +268,12 @@ export function CasesHome({
                         }}
                       />
                     </th>
-                    <th>Submission ID</th>
-                    <th>Insured</th>
-                    <th>UMR</th>
-                    <th>Sub-Class</th>
-                    <th>Inception Date</th>
-                    <th>Detailed Status</th>
+                    <th scope="col">Submission ID</th>
+                    <th scope="col">Insured</th>
+                    <th scope="col">UMR</th>
+                    <th scope="col">Sub-Class</th>
+                    <th scope="col">Inception Date</th>
+                    <th scope="col">Detailed Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -310,10 +314,14 @@ export function CasesHome({
               </table>
             </div>
           ) : (
-            <ul className="spec-cards">
+            <ul className="spec-cards" id="submissions-panel" role="tabpanel" aria-labelledby={`submissions-tab-${tab}`}>
               {visible.map((c) => (
                 <li key={c.id}>
-                  <button type="button" onClick={() => onSelect(c.id, tab === 'tasks' ? 'tasks' : undefined)}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(c.id, tab === 'tasks' ? 'tasks' : undefined)}
+                    aria-label={`Open ${c.insured}, ${c.id}, ${statusOf(c)}`}
+                  >
                     <strong>{c.insured}</strong>
                     <span>{c.id}</span>
                     <SubmissionStatusPill status={statusOf(c)} />

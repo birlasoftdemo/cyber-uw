@@ -172,10 +172,10 @@ export function FloatingWorkflowBar({
       <>
         <WorkflowStatus
           title="Birlasoft Customer Insights"
-          detail="Review the summary, then continue into Adaptive Cyber Underwriting Intelligence."
+          detail="Review the summary, then continue to the workbench."
         />
         <PrimaryWorkflowCTA
-          label="Continue to Adaptive Cyber Underwriting Intelligence →"
+          label="Continue to workbench"
           onPress={() => {
             dismissCustomer360(c.id)
             document.getElementById('cuw-workbench-root')?.scrollIntoView({
