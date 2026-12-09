@@ -14,5 +14,9 @@ John (PM) decision pack for the screenshot-based Beazley Cyber Application case 
 
 Also published at `public/exhibits/Brightcare_Beazley_Extraction_Field_Map.xlsx`.
 
+| [05-intake-to-enrichment-scoring-pathway.xlsx](./05-intake-to-enrichment-scoring-pathway.xlsx) | Stage pathway + every UI score with formula (intake → triage → risk → enrichment → decide) |
+
+Also published at `public/exhibits/Cyber_UW_Scoring_Pathway.xlsx`.
+
 Fixture ID: `BEAZ-POC-HOSP-250`  
 Carrier form: Beazley F00657 / 0 2023 ed. · Cyber Application $250M+
