@@ -18,5 +18,12 @@ Also published at `public/exhibits/Brightcare_Beazley_Extraction_Field_Map.xlsx`
 
 Also published at `public/exhibits/Cyber_UW_Scoring_Pathway.xlsx`.
 
+| [06-submission-scoring-plain-language.md](./06-submission-scoring-plain-language.md) | Plain-language scoring guide (tier format, Brightcare + Harborline worked examples) |
+| [06-submission-scoring-plain-language.xlsx](./06-submission-scoring-plain-language.xlsx) | Same guide as Excel tables |
+
+Also published at `public/exhibits/Cyber_UW_Submission_Scoring_Plain_Language.xlsx`.
+
+**Brightcare Submission Score ≈ 89/100** · **Harborline ≈ 67/100** (Economics / Control Posture / Loss Experience, equal weight).
+
 Fixture ID: `BEAZ-POC-HOSP-250`  
 Carrier form: Beazley F00657 / 0 2023 ed. · Cyber Application $250M+
