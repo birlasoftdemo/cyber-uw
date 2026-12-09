@@ -154,7 +154,7 @@ export function CyberUwShell() {
             : 'Escalations'
             : selectedCase
             ? selectedCase.insured
-            : 'Adaptive Cyber Underwriting Intelligence'
+            : 'Dashboard'
 
   const showCaseDetail = shellView === 'workbench' && Boolean(selectedId)
   const showCasesHome = shellView === 'workbench' && !selectedId

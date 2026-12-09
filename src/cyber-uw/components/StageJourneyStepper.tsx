@@ -1,23 +1,8 @@
 import { Check } from 'lucide-react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { JOURNEY_STEPS, type JourneyStepId } from '../constants/journeyNav'
 
 type StepState = 'completed' | 'current' | 'pending'
-
-/** Dark → light green progression across the journey rail. */
-const STAGE_GREENS = [
-  '#065f46',
-  '#047857',
-  '#059669',
-  '#10b981',
-  '#34d399',
-  '#6ee7b7',
-  '#a7f3d0',
-] as const
-
-function stageGreen(index: number): string {
-  return STAGE_GREENS[Math.min(index, STAGE_GREENS.length - 1)] ?? STAGE_GREENS[0]
-}
 
 function stateForIndex(index: number, currentIndex: number): StepState {
   if (index < currentIndex) return 'completed'
@@ -30,7 +15,7 @@ function statusLabel(state: StepState): string {
     case 'completed':
       return 'Completed'
     case 'current':
-      return 'In Progress'
+      return 'In progress'
     case 'pending':
       return 'Pending'
     default: {
@@ -46,7 +31,7 @@ function connectorState(index: number, currentIndex: number): 'done' | 'active' 
   return 'todo'
 }
 
-/** Vertical stage journey for the case sidebar — circle nodes, connectors, status. */
+/** Vertical stage list for the case sidebar. */
 export function StageJourneyStepper({
   journeyStep,
   onJourney,
@@ -60,28 +45,21 @@ export function StageJourneyStepper({
   )
 
   return (
-    <ol className="stage-journey stage-journey--rail">
+    <ol className="stage-journey stage-journey--rail" aria-labelledby="stage-journey-heading">
       {JOURNEY_STEPS.map((step, index) => {
         const state = stateForIndex(index, currentIndex)
         const connector = connectorState(index, currentIndex)
         const isLast = index === JOURNEY_STEPS.length - 1
-        const green = stageGreen(index)
-        const nextGreen = stageGreen(index + 1)
-        const itemStyle = {
-          '--sj-green': green,
-          '--sj-green-next': nextGreen,
-        } as CSSProperties
 
         return (
           <li
             key={step.id}
             className={`stage-journey__item stage-journey__item--${state}`}
-            style={itemStyle}
           >
             <button
               type="button"
               className="stage-journey__hit"
-              aria-label={step.label}
+              aria-label={`${step.label}, ${statusLabel(state)}`}
               aria-current={state === 'current' ? 'step' : undefined}
               onClick={() => onJourney(step.id)}
             >
@@ -125,6 +103,8 @@ export function JourneyPrevNextBar({
   const count = JOURNEY_STEPS.length
   const atStart = currentIndex <= 0
   const atEnd = currentIndex >= count - 1
+  const prev = atStart ? null : JOURNEY_STEPS[currentIndex - 1]
+  const next = atEnd ? null : JOURNEY_STEPS[currentIndex + 1]
 
   return (
     <section className="spec-tracker" aria-label="Case stage navigation">
@@ -134,23 +114,25 @@ export function JourneyPrevNextBar({
             type="button"
             className="spec-tracker__prev"
             disabled={atStart}
+            aria-label={prev ? `Previous stage: ${prev.label}` : 'Previous stage'}
             onClick={() => {
-              if (atStart) return
-              onJourney(JOURNEY_STEPS[currentIndex - 1].id)
+              if (!prev) return
+              onJourney(prev.id)
             }}
           >
             ‹ Previous
           </button>
-          <span className="spec-tracker__count">
+          <span className="spec-tracker__count" aria-live="polite">
             {currentIndex + 1} / {count}
           </span>
           <button
             type="button"
             className="spec-tracker__next"
             disabled={atEnd}
+            aria-label={next ? `Next stage: ${next.label}` : 'Next stage'}
             onClick={() => {
-              if (atEnd) return
-              onJourney(JOURNEY_STEPS[currentIndex + 1].id)
+              if (!next) return
+              onJourney(next.id)
             }}
           >
             Next ›

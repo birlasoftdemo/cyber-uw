@@ -85,13 +85,14 @@ export function ReferralInbox({ onOpenCase, onRemindBroker }: Props) {
               {isOps ? 'Escalation Inbox' : 'Escalations'}
             </Typography.Heading>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" role="group" aria-label="Escalation filters">
             <Chip size="sm" variant="soft" color="warning">
               {active.length} active
             </Chip>
             <Button
               size="sm"
               variant={filter === 'active' ? 'primary' : 'secondary'}
+              aria-pressed={filter === 'active'}
               onPress={() => setFilter('active')}
             >
               Active
@@ -99,6 +100,7 @@ export function ReferralInbox({ onOpenCase, onRemindBroker }: Props) {
             <Button
               size="sm"
               variant={filter === 'all' ? 'primary' : 'secondary'}
+              aria-pressed={filter === 'all'}
               onPress={() => setFilter('all')}
             >
               All

@@ -344,7 +344,7 @@ export function CaseWorkspace({ journeyStep }: { journeyStep: JourneyStepId }) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-2 p-8 text-center">
         <Typography.Paragraph size="sm" color="muted">
-          Select a case from the dashboard to open Adaptive Cyber Underwriting Intelligence.
+          Select a case from the dashboard.
         </Typography.Paragraph>
       </div>
     )
