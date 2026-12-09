@@ -31,11 +31,24 @@ function statusChip(status: ReferralStatus, persona: 'ops' | 'uw') {
 }
 
 function kindLabel(kind: ReferralTicket['kind']) {
-  if (kind === 'gap') return 'Control gap'
-  if (kind === 'risk') return 'Risk item'
-  if (kind === 'ingest') return 'Missing package / ingest'
-  if (kind === 'submission') return 'Submission transfer'
-  return 'Platform finding'
+  switch (kind) {
+    case 'gap':
+      return 'Control gap'
+    case 'risk':
+      return 'Risk item'
+    case 'ingest':
+      return 'Missing package / ingest'
+    case 'submission':
+      return 'Submission transfer'
+    case 'info':
+      return 'Information request'
+    case 'platform':
+      return 'Platform finding'
+    default: {
+      const _exhaustive: never = kind
+      return _exhaustive
+    }
+  }
 }
 
 function ageLabel(iso: string) {
@@ -72,13 +85,14 @@ export function ReferralInbox({ onOpenCase, onRemindBroker }: Props) {
               {isOps ? 'Escalation Inbox' : 'Escalations'}
             </Typography.Heading>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" role="group" aria-label="Escalation filters">
             <Chip size="sm" variant="soft" color="warning">
               {active.length} active
             </Chip>
             <Button
               size="sm"
               variant={filter === 'active' ? 'primary' : 'secondary'}
+              aria-pressed={filter === 'active'}
               onPress={() => setFilter('active')}
             >
               Active
@@ -86,6 +100,7 @@ export function ReferralInbox({ onOpenCase, onRemindBroker }: Props) {
             <Button
               size="sm"
               variant={filter === 'all' ? 'primary' : 'secondary'}
+              aria-pressed={filter === 'all'}
               onPress={() => setFilter('all')}
             >
               All
