@@ -1,0 +1,55 @@
+{
+  "fixtureId": "BEAZ-POC-HOSP-250",
+  "documentType": "beazley_loss_runs",
+  "product": "Beazley Breach Response",
+  "asOf": "2024-04-03",
+  "insured": "Harborline Hospitality Group, LLC",
+  "claims": [
+    {
+      "claimNumber": "BEAZL100002912927",
+      "policyNumber": "W1BA08170201",
+      "status": "Closed",
+      "inception": "2017-06-01",
+      "expiration": "2018-06-01",
+      "claimant": "R. Patel",
+      "dateClaimMade": "2017-09-06",
+      "claimOrCircumstance": "Claim",
+      "indemnityPaidUsd": 0,
+      "defensePaidUsd": 0
+    },
+    {
+      "claimNumber": "BEAZL100002886476",
+      "policyNumber": "W1BA08160101",
+      "status": "Closed",
+      "inception": "2016-06-01",
+      "expiration": "2017-06-01",
+      "claimant": "Harborline Bistro North",
+      "dateClaimMade": "2016-11-03",
+      "claimOrCircumstance": "Claim",
+      "indemnityPaidUsd": 0,
+      "defensePaidUsd": 0
+    }
+  ],
+  "policiesNoClaimsNotified": [
+    { "policyNumber": "W1BA08230801", "inception": "2023-06-01", "expiration": "2024-06-01" },
+    { "policyNumber": "W1BA08220701", "inception": "2022-06-01", "expiration": "2023-06-01" },
+    { "policyNumber": "W1BA08210601", "inception": "2021-06-01", "expiration": "2022-06-01" },
+    { "policyNumber": "W1BA08200501", "inception": "2020-06-01", "expiration": "2021-06-01" },
+    { "policyNumber": "W1BA08190401", "inception": "2019-06-01", "expiration": "2020-06-01" },
+    { "policyNumber": "W1BA08180301", "inception": "2018-06-01", "expiration": "2019-06-01" }
+  ],
+  "summary": {
+    "closedClaims": 2,
+    "openClaims": 0,
+    "totalIndemnityPaidUsd": 0,
+    "totalDefensePaidUsd": 0,
+    "claimsInFiveYearLookbackAsOf20240403": 0,
+    "closedLargeLossesOver100k": 0,
+    "openLargeLosses": 0
+  },
+  "scrubMap": {
+    "Lettuce Entertain You Enterprises Inc": "Harborline Hospitality Group, LLC",
+    "Regina Morris": "R. Patel",
+    "Mon Ami Gabi": "Harborline Bistro North"
+  }
+}

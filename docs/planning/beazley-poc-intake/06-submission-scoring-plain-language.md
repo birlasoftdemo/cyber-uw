@@ -82,6 +82,7 @@ The score is built in three layers from the bottom up:
 | M&A last 12 months (Q36) | No |
 | Known circumstance (Q37) | No |
 | Prior claims / notify / extortion 5y (Q38a–d) | All No |
+| Loss runs (as of 3 Apr 2024) | 2 closed historical claims (**$0** paid); **no** claims notified on policies Jun 2018–Jun 2024 |
 
 ---
 
@@ -171,41 +172,49 @@ Control Posture checks whether attested technical controls meet cyber floors —
 
 ### 5.3 Loss Experience
 
-Loss Experience measures how much the account has claimed or disclosed relative to cyber appetite (Beazley **5-year** lookback on Q38).
+Loss Experience measures how much the account has claimed relative to the cyber layer — using the **application (Q37–38)** and the **Beazley Loss Runs** (as of 3 Apr 2024). See `07-harborline-loss-runs-scrubbed.md`.
 
-#### Metric: Prior incidents / claims lookback
+#### Metric: Aggregate loss (5-year lookback)
 
-| Tier | Rule (Cyber · Beazley) |
+What it checks: total indemnity + defense paid in the review period, relative to a materiality bar (and alignment with Q38).
+
+| Tier | Rule (Cyber · Harborline) |
 | --- | --- |
-| Tier 1 — Strong | No privacy/security claims, gov actions, breach notifications, or similar in the past 5 years (Q38a–c) |
-| Tier 2 — Acceptable | Minor closed matters below severity threshold, fully disclosed |
-| Tier 3 — Weak | Material breach, notification event, or privacy litigation in lookback |
+| Tier 1 — Strong | No paid losses in the past 5 years (or paid losses &lt; 25% of a material threshold) |
+| Tier 2 — Acceptable | Paid losses between 25% and 75% of the material threshold |
+| Tier 3 — Weak | Paid losses exceed 75% of the material threshold |
 
-**Applied to Harborline:** Q38a–c all No → Tier 1 → **20 of 20**.
+**Applied to Harborline:** Loss runs show **$0** indemnity and **$0** defense on all listed claims. Policies from Jun 2018–Jun 2024 have **no claims notified**. Five-year lookback from 3 Apr 2024 is clean → Tier 1 → **20 of 20**.
 
-#### Metric: Known circumstances
+*(Note: two closed claims from 2016 and 2017 sit **outside** the 5-year window and paid $0 — disclosed on the loss run, not scored as lookback losses.)*
+
+#### Metric: Closed large losses
+
+What it checks: any individual closed claim above an agreed threshold (typically **$100,000** paid).
 
 | Tier | Rule (Cyber) |
 | --- | --- |
-| Tier 1 — Strong | No known circumstance that could give rise to a claim or breach-notification duty (Q37) |
-| Tier 2 — Acceptable | Circumstance disclosed with clear remediation narrative |
-| Tier 3 — Weak | Undisclosed or poorly documented circumstance |
+| Tier 1 — Strong | No closed large losses within the review period |
+| Tier 2 — Acceptable | One or two closed large losses, below a concentration threshold |
+| Tier 3 — Weak | Multiple closed large losses, or losses approaching a material attachment |
 
-**Applied to Harborline:** Q37 = No → Tier 1 → **20 of 20**.
+**Applied to Harborline:** Two closed claims exist historically, but both show **$0** paid — neither is a large loss. In the 5-year window: none → Tier 1 → **20 of 20**.
 
-#### Metric: Extortion / ransomware specifically
+#### Metric: Open large losses
+
+What it checks: any individual claim above the agreed threshold that is still open.
 
 | Tier | Rule (Cyber) |
 | --- | --- |
-| Tier 1 — Strong | No actual or attempted extortion / ransomware in lookback (Q38d) |
-| Tier 2 — Acceptable | Attempted only; contained; no payment / low residual |
-| Tier 3 — Weak | Paid ransom or material extortion event |
+| Tier 1 — Strong | No open large losses |
+| Tier 2 — Acceptable | One open large loss under active management |
+| Tier 3 — Weak | Multiple open large losses, or a single large open loss with uncertain outcome |
 
-**Applied to Harborline:** Q38d = No → Tier 1 → **20 of 20**.
+**Applied to Harborline:** Loss run claim status is **Closed** only; open claims = **0** → Tier 1 → **20 of 20**.
 
 **Loss Experience:** 20 + 20 + 20 = **60 of 60** → **100 / 100**.
 
-*A clean five-year claims record is the strongest signal on this Harborline file.*
+*Application Q37–38 = No is consistent with the loss run for the 5-year window. Historical $0 closed claims (2016–2017) are Ideal vs Detected context only — they do not drop this category.*
 
 ---
 
@@ -227,7 +236,7 @@ Once the three categories are scored, they combine in equal measure:
 | --- | --- | --- |
 | Economics | 50 / 100 | Refer appetite; adequacy/rate still desk-sensitive at $250M+ scale |
 | Control Posture | 50 / 100 | Domain Admin weak; internet-exposed RDP is Tier 3 |
-| Loss Experience | 100 / 100 | Clean five-year claims / circumstance answers |
+| Loss Experience | 100 / 100 | Loss runs + Q37–38: $0 paid; no 5y claims; no open large losses |
 
 (50 × 0.333) + (50 × 0.333) + (100 × 0.333) ≈ **67 out of 100**.
 
@@ -238,7 +247,7 @@ Once the three categories are scored, they combine in equal measure:
 ## 7. End-to-End Example (Harborline)
 
 1. Beazley F00657 $250M+ application (scrubbed Harborline) lands with optional exhibits.
-2. Tool extracts firmographics, Q5–Q38 answers, record counts, and loss answers.
+2. Tool extracts firmographics, Q5–Q38 answers, record counts, and Beazley Loss Runs.
 3. Completeness ≥ 80% and required docs present → scoring unlocked.
 4. Metrics tiered: Loss all Tier 1; Controls mixed (RDP Tier 3, Domain Admin Tier 2, Resilience Tier 1); Economics all Tier 2.
 5. Categories: Economics 50 · Control Posture 50 · Loss Experience 100.
@@ -264,7 +273,7 @@ Once the three categories are scored, they combine in equal measure:
 | --- | --- |
 | Economics | Coverage adequacy · Appetite fit · Rate / premium stub sanity |
 | Control Posture | MFA & privileged access · Endpoint & remote exposure · Resilience (backup / IR) |
-| Loss Experience | Prior incidents lookback (Q38) · Known circumstances (Q37) · Extortion / ransomware (Q38d) |
+| Loss Experience | Aggregate loss (5y lookback) · Closed large losses · Open large losses — from app Q37–38 + Beazley Loss Runs |
 
 ### Tier definitions
 
@@ -289,7 +298,7 @@ Once the three categories are scored, they combine in equal measure:
 | --- | --- | --- |
 | Control Posture category | Control Effectiveness 0–100 | Wire Q26 + Q9b/c into gaps / evidence contradictions |
 | Economics → Appetite fit | Appetite Result 100 / 55 / 20 | Harborline → Refer → 55 on UI map |
-| Loss Experience | Loss triage findings + ALE loss inputs | Clean Q37–38 keeps loss ARO down |
+| Loss Experience | Loss triage findings + ALE loss inputs | Loss runs + clean Q37–38 keep lookback ARO down |
 | Submission Score | Composite for this PoC guide | Equal-weight average of the three category scores |
 | Enrichment rating 250–900 | BitSight-style panel | Shown beside the score — does not replace it |
 
@@ -298,5 +307,6 @@ Once the three categories are scored, they combine in equal measure:
 ## 9. Sources
 
 - Harborline answers: `02-scrubbed-generic-submission.md` · `demo/package-exhibits/Harborline_Beazley_Cyber_App_250M_scrubbed.json`  
+- Harborline loss runs (scrubbed): `07-harborline-loss-runs-scrubbed.md` · `demo/package-exhibits/Harborline_Beazley_Loss_Runs_scrubbed.json`  
 - Beazley control / external rules: `03-dev-handoff-control-risk-external-rules.md`  
 - Continuous UI formulas (code-accurate): `05-intake-to-enrichment-scoring-pathway.xlsx`

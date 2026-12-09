@@ -19,6 +19,7 @@ These are **fictional underwriting demos** — not live audit opinions or certif
 PII-scrubbed **Beazley F00657 / $250M+** application answers for extraction / Ideal vs Detected PoC (not Brightcare):
 
 - `Harborline_Beazley_Cyber_App_250M_scrubbed.json`
+- `Harborline_Beazley_Loss_Runs_scrubbed.json` — Beazley Breach Response loss runs (as of 3 Apr 2024)
 - Planning handoff: `docs/planning/beazley-poc-intake/`
 
 Source of truth for in-app **View** previews: `src/cyber-uw/data/packageExhibitBodies.ts`.
