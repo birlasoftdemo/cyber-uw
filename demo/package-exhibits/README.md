@@ -14,4 +14,11 @@ These are **fictional underwriting demos** — not live audit opinions or certif
 | Compliance certifications | `Brightcare_HIPAA_compliance_cert.pdf` |
 | *(also)* Application | `Brightcare_Cyber_Application_2026.pdf` |
 
+## Harborline Beazley POC fixture (scrubbed)
+
+PII-scrubbed **Beazley F00657 / $250M+** application answers for extraction / Ideal vs Detected PoC (not Brightcare):
+
+- `Harborline_Beazley_Cyber_App_250M_scrubbed.json`
+- Planning handoff: `docs/planning/beazley-poc-intake/`
+
 Source of truth for in-app **View** previews: `src/cyber-uw/data/packageExhibitBodies.ts`.

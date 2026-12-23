@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyber UW · Net-new wireframes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --vg-navy: #1b1564;
+        --vg-navy-hover: #271e8f;
+        --vg-navy-soft: #eef0f8;
+        --vg-navy-ring: #1b1564;
+        --vg-charcoal: #4b5563;
+        --vg-canvas: #f2f4f7;
+        --vg-ink: #1a1a1a;
+        --vg-help: #4b5563;
+        --vg-border: #d5d7da;
+        --ok: #2f6f2f;
+        --ok-bg: #3c923c;
+        --mid: #0b6bcb;
+        --bad: #8f221c;
+        --bad-bg: #af2922;
+        --warn: #9a3412;
+        --warn-bg: #c2410c;
+        --font-ui: "Mulish", ui-sans-serif, system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-size: 16px;
+        line-height: 22px;
+        color: var(--vg-ink);
+        background: var(--vg-canvas);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        color: var(--vg-navy);
+        padding: 8px 12px;
+        border: 2px solid var(--vg-navy);
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .skip:focus {
+        left: 8px;
+        top: 8px;
+      }
+
+      .shell__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        background: #fff;
+        border-bottom: 1px solid #e6e8eb;
+        flex-wrap: wrap;
+      }
+      .shell__kicker {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--vg-charcoal);
+      }
+      .shell__title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .shell__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-width: 780px;
+        justify-content: flex-end;
+      }
+      .shell__nav [role="tab"] {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--vg-navy);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .shell__nav [role="tab"][aria-selected="true"] {
+        background: var(--vg-navy);
+        color: #fff;
+      }
+      .shell__nav [role="tab"]:hover:not([aria-selected="true"]) {
+        background: var(--vg-navy-soft);
+      }
+      .shell__nav [role="tab"]:focus-visible {
+        outline: 2px solid var(--vg-navy);
+        outline-offset: 2px;
+      }
+
+      .main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .main:focus {
+        outline: none;
+      }
+      .screen[hidden] {
+        display: none !important;
+      }
+
+      .lede {
+        margin: 0 0 12px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid var(--vg-border);
+        color: var(--vg-ink);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .lede h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--vg-navy);
+      }
+      .lede p {
+        margin: 0;
+        color: var(--vg-help);
+      }
+
+      .note {
+        margin: 14px 0 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid var(--vg-border);
+        color: var(--vg-help);
+        font-size: 13px;
+      }
+
+      .build {
+        margin: 0 0 16px;
+        border: 1px solid var(--vg-border);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .build > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--vg-navy);
+      }
+      .build > summary::-webkit-details-marker { display: none; }
+      .build > summary::before { content: "+ "; }
+      .build[open] > summary::before { content: "– "; }
+      .build > summary:focus-visible {
+        outline: 2px solid var(--vg-navy);
+        outline-offset: 2px;
+      }
+      .build__body {
+        padding: 0 14px 12px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--vg-ink);
+      }
+      .build__body ol {
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+      .build__body li { margin: 4px 0; }
+
+      .panel {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .panel__bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        background: #f4f5f8;
+        color: var(--vg-navy);
+        border-bottom: 1px solid #e6e8eb;
+      }
+      .panel__bar h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .panel__body { padding: 16px; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+      .grid-2b { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 900px) {
+        .grid-2, .grid-2b, .grid-3 { grid-template-columns: 1fr; }
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .table thead { background: #374151; color: #fff; }
+      .table th {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        font-weight: 700;
+      }
+      .table td {
+        padding: 0.7rem 0.85rem;
+        border-bottom: 1px solid #e6e8eb;
+        vertical-align: top;
+      }
+      .table tbody tr:nth-child(even) { background: #fafafa; }
+
+      .label {
+        display: block;
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--vg-navy);
+      }
+      .field {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--vg-border);
+        border-radius: 8px;
+        font-family: var(--font-ui);
+        font-size: 16px;
+        background: #fff;
+        color: var(--vg-ink);
+      }
+      .field:focus {
+        outline: none;
+        border-color: var(--vg-navy);
+        box-shadow: 0 0 0 3px rgba(27, 21, 100, 0.18);
+      }
+      select.field {
+        appearance: none;
+        padding-right: 36px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231b1564' d='M1.4 1.2 6 5.8l4.6-4.6 1.2 1.2L6 8.2.2 2.4z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+      }
+      textarea.field {
+        min-height: 68px;
+        resize: vertical;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-family: var(--font-ui);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 16px;
+        background: var(--vg-navy);
+        color: #fff;
+        cursor: pointer;
+      }
+      .btn:hover:not(:disabled) { background: var(--vg-navy-hover); }
+      .btn:focus-visible {
+        outline: 2px solid var(--vg-navy);
+        outline-offset: 2px;
+      }
+      .btn--secondary {
+        background: transparent;
+        color: var(--vg-navy);
+        border-color: var(--vg-navy);
+      }
+      .btn--secondary:hover:not(:disabled) { background: var(--vg-navy-soft); }
+      .btn:disabled,
+      .btn[aria-disabled="true"] {
+        background: #9ca3af;
+        color: #fff;
+        cursor: not-allowed;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .pill--ok { background: var(--ok-bg); }
+      .pill--mid { background: var(--mid); }
+      .pill--bad { background: var(--bad-bg); }
+      .pill--warn { background: var(--warn-bg); }
+      .pill--soft {
+        background: var(--vg-navy-soft);
+        color: var(--vg-navy);
+      }
+
+      .stack { display: grid; gap: 12px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .float-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 12px 16px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        flex-wrap: wrap;
+      }
+      .caption {
+        margin: 0;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--vg-help);
+      }
+
+      .theme {
+        border: 1px solid #e6e8eb;
+        border-radius: 8px;
+        padding: 12px;
+        background: #fafafa;
+      }
+      .theme.is-complete {
+        border-color: #c9cdd4;
+        background: #f4f5f8;
+      }
+      .theme h4 {
+        margin: 8px 0 6px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--vg-navy);
+      }
+
+      .dist-row {
+        display: grid;
+        grid-template-columns: 110px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .dist-row > span:first-child {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .bar {
+        height: 12px;
+        border-radius: 4px;
+        background: #e8eaf0;
+        overflow: hidden;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: var(--vg-navy);
+      }
+      .bar > i.bad { background: var(--bad-bg); }
+      .bar > i.warn { background: var(--warn-bg); }
+
+      .donut {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--bad-bg) 0 28%,
+          var(--warn-bg) 28% 48%,
+          var(--mid) 48% 72%,
+          var(--vg-navy) 72% 100%
+        );
+        -webkit-mask: radial-gradient(farthest-side, transparent 58%, #000 59%);
+        mask: radial-gradient(farthest-side, transparent 58%, #000 59%);
+      }
+      .donut-wrap {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+      .legend {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .legend li {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .sw {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .kpi {
+        padding: 12px;
+        border: 1px solid #e6e8eb;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .kpi strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .kpi span {
+        font-size: 13px;
+        color: var(--vg-help);
+      }
+
+      .slider {
+        width: 100%;
+        accent-color: var(--vg-navy);
+      }
+
+      .alert {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #fdba74;
+        background: #fff7ed;
+        margin-bottom: 16px;
+      }
+      .alert strong { color: var(--warn); }
+
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .live {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="live" id="screen-live" aria-live="polite"></div>
+
+    <header class="shell__top">
+      <div>
+        <p class="shell__kicker">7 net-new capabilities. Expand How we build on each screen.</p>
+        <h1 class="shell__title" id="page-title">Wireframes</h1>
+      </div>
+      <div class="shell__nav" role="tablist" aria-label="Wireframe screens" aria-owns="">
+        <button type="button" role="tab" id="tab-map" aria-controls="screen-map" aria-selected="true" tabindex="0" data-screen="map">Map</button>
+        <button type="button" role="tab" id="tab-alignment" aria-controls="screen-alignment" aria-selected="false" tabindex="-1" data-screen="alignment">1 Alignment</button>
+        <button type="button" role="tab" id="tab-vendor" aria-controls="screen-vendor" aria-selected="false" tabindex="-1" data-screen="vendor">2 Vendor risk</button>
+        <button type="button" role="tab" id="tab-drift" aria-controls="screen-drift" aria-selected="false" tabindex="-1" data-screen="drift">3 Drift</button>
+        <button type="button" role="tab" id="tab-enrich" aria-controls="screen-enrich" aria-selected="false" tabindex="-1" data-screen="enrich">4 Signal consensus</button>
+        <button type="button" role="tab" id="tab-actuarial" aria-controls="screen-actuarial" aria-selected="false" tabindex="-1" data-screen="actuarial">5 Control to $</button>
+        <button type="button" role="tab" id="tab-concession" aria-controls="screen-concession" aria-selected="false" tabindex="-1" data-screen="concession">6 Concession</button>
+        <button type="button" role="tab" id="tab-threat" aria-controls="screen-threat" aria-selected="false" tabindex="-1" data-screen="threat">7 Threat to rule</button>
+        <button type="button" role="tab" id="tab-warroom" aria-controls="screen-warroom" aria-selected="false" tabindex="-1" data-screen="warroom">War-room</button>
+        <button type="button" role="tab" id="tab-renewal" aria-controls="screen-renewal" aria-selected="false" tabindex="-1" data-screen="renewal">Renewal</button>
+        <button type="button" role="tab" id="tab-peer" aria-controls="screen-peer" aria-selected="false" tabindex="-1" data-screen="peer">Peer PML</button>
+      </div>
+    </header>
+
+    <main class="main" id="main" tabindex="-1">
+      <!-- MAP -->
+      <section id="screen-map" class="screen" role="tabpanel" aria-labelledby="map-heading" tabindex="0">
+        <div class="lede">
+          <h2 id="map-heading">Feature map</h2>
+          <p>Contingencies stay on broker follow-up. The seven items below are net-new. Extras are optional later work for Enrichment and Risk Analysis.</p>
+        </div>
+        <div class="grid-2b">
+          <div class="panel">
+            <div class="panel__bar"><h3>7 net-new</h3></div>
+            <div class="panel__body" style="padding:0">
+              <table class="table">
+                <caption class="sr-only">Net-new features by stage</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Stage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td><strong>Broker alignment gate</strong></td><td>Decision</td></tr>
+                  <tr><td>2</td><td><strong>Vendor risk</strong> (concentration + distribution)</td><td>Decision</td></tr>
+                  <tr><td>3</td><td><strong>Posture drift alert</strong></td><td>Inbox / renewal</td></tr>
+                  <tr><td>4</td><td><strong>Signal consensus</strong></td><td>Enrichment</td></tr>
+                  <tr><td>5</td><td><strong>Control to $ sensitivity</strong></td><td>Risk Analysis</td></tr>
+                  <tr><td>6</td><td><strong>Concession simulator</strong></td><td>Decision</td></tr>
+                  <tr><td>7</td><td><strong>Threat to appetite rule</strong></td><td>Console / desk</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__bar">
+              <h3>Optional extras</h3>
+              <span class="pill pill--soft">Later</span>
+            </div>
+            <div class="panel__body" style="padding:0">
+              <table class="table">
+                <caption class="sr-only">Optional extras</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Where</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Correlated event war-room</td><td>Portfolio / desk</td></tr>
+                  <tr><td>Renewal stance</td><td>Renewal</td></tr>
+                  <tr><td>Peer PML band</td><td>Risk Analysis</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Enhance in place (not in the 7): Evidence Validation, guideline result on extracted fields, broker follow-up for contingencies.
+        </p>
+      </section>
+
+      <!-- 1 ALIGNMENT -->
+      <section id="screen-alignment" class="screen" role="tabpanel" aria-labelledby="alignment-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="alignment-heading">1. Broker alignment gate</h2>
+          <p>Four themes must be complete with the broker before Proceed.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Store four fields on the case decision object (scope, loss-pays, clashes, act).</li>
+              <li>Gate Send / Proceed until all four are complete.</li>
+              <li>Prefill clashes from open Evidence contradictions and guideline fails.</li>
+              <li>Write the pack to audit; email or API to broker CRM later.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Broker alignment gate</h3>
+            <span class="pill pill--warn" aria-label="3 of 4 themes complete">3 / 4</span>
+          </div>
+          <div class="panel__body">
+            <div class="grid-2b">
+              <div class="theme is-complete">
+                <span class="pill pill--ok">Aligned</span>
+                <h4>1. Scope</h4>
+                <label class="label" for="align-scope">Notes</label>
+                <textarea id="align-scope" class="field">Flagged MFA and EDR. Limit is UW judgment.</textarea>
+              </div>
+              <div class="theme is-complete">
+                <span class="pill pill--ok">Aligned</span>
+                <h4>2. Where loss pays</h4>
+                <label class="label" for="align-pays">Form</label>
+                <select id="align-pays" class="field">
+                  <option selected>This cyber form</option>
+                  <option>Nowhere / unclear</option>
+                </select>
+              </div>
+              <div class="theme">
+                <span class="pill pill--bad">Open</span>
+                <h4>3. Warranty clashes</h4>
+                <label class="label" for="align-clash">Clashes</label>
+                <textarea id="align-clash" class="field" placeholder="Link Evidence contradictions"></textarea>
+              </div>
+              <div class="theme is-complete">
+                <span class="pill pill--ok">Aligned</span>
+                <h4>4. The act</h4>
+                <label class="label" for="align-act">Act</label>
+                <select id="align-act" class="field">
+                  <option selected>Bind if fix by date</option>
+                  <option>Will not bind</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-bar">
+          <p class="caption" id="send-lock-reason">Send locked until 4 of 4 themes are complete.</p>
+          <button type="button" class="btn" disabled aria-disabled="true" aria-describedby="send-lock-reason">Send to broker</button>
+        </div>
+      </section>
+
+      <!-- 2 VENDOR -->
+      <section id="screen-vendor" class="screen" role="tabpanel" aria-labelledby="vendor-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="vendor-heading">2. Vendor risk</h2>
+          <p>Concentration and distribution before Approve.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Book table: account to critical vendors (MSP, cloud, IdP).</li>
+              <li>On Decision, count “if we bind” against concentration limit per vendor.</li>
+              <li>Show distribution; start with CSV or config limits.</li>
+              <li>Store UW action on the case and audit trail.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="alert" role="status">
+          <div>
+            <strong>Concentration breach: CloudServe</strong>
+            <p class="caption" style="color:#9a3412">7 to 8 accounts. Limit 6.</p>
+          </div>
+          <span class="pill pill--bad">Over limit</span>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel__bar"><h3>Distribution</h3></div>
+            <div class="panel__body">
+              <div class="donut-wrap">
+                <div
+                  class="donut"
+                  role="img"
+                  aria-label="Vendor share: CloudServe 28 percent, SecureOps 20 percent, PeerMSP 24 percent, Other 28 percent"
+                ></div>
+                <ul class="legend">
+                  <li><span class="sw" style="background:var(--bad-bg)" aria-hidden="true"></span> CloudServe 28%</li>
+                  <li><span class="sw" style="background:var(--warn-bg)" aria-hidden="true"></span> SecureOps 20%</li>
+                  <li><span class="sw" style="background:var(--mid)" aria-hidden="true"></span> PeerMSP 24%</li>
+                  <li><span class="sw" style="background:var(--vg-navy)" aria-hidden="true"></span> Other 28%</li>
+                </ul>
+              </div>
+              <div class="dist-row" aria-label="CloudServe, 8 accounts">
+                <span>CloudServe</span>
+                <div class="bar" aria-hidden="true"><i class="bad" style="width:86%"></i></div>
+                <strong>8</strong>
+              </div>
+              <div class="dist-row" aria-label="SecureOps, 5 accounts">
+                <span>SecureOps</span>
+                <div class="bar" aria-hidden="true"><i class="warn" style="width:55%"></i></div>
+                <strong>5</strong>
+              </div>
+              <div class="dist-row" aria-label="PeerMSP, 6 accounts">
+                <span>PeerMSP</span>
+                <div class="bar" aria-hidden="true"><i style="width:62%"></i></div>
+                <strong>6</strong>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__bar"><h3>Impact</h3></div>
+            <div class="panel__body stack">
+              <div class="grid-3">
+                <div class="kpi"><strong>8</strong><span>After bind</span></div>
+                <div class="kpi"><strong>6</strong><span>Concentration</span></div>
+                <div class="kpi"><strong>+2</strong><span>Over</span></div>
+              </div>
+              <div>
+                <label class="label" for="vendor-action">UW action</label>
+                <select id="vendor-action" class="field">
+                  <option selected>Refer for vendor risk</option>
+                  <option>Acknowledge</option>
+                  <option>Decline</option>
+                </select>
+              </div>
+              <button type="button" class="btn">Apply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 DRIFT -->
+      <section id="screen-drift" class="screen" role="tabpanel" aria-labelledby="drift-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="drift-heading">3. Posture drift alert</h2>
+          <p>Partner webhook opens a chase on broker follow-up.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Inbound webhook with policy or account id and finding.</li>
+              <li>Create a referral or broker follow-up on the case.</li>
+              <li>Chase with existing inbox actions; optional re-enrich.</li>
+              <li>Store the event and links only. No scanner in our cloud.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar"><h3>Inbox: drift</h3></div>
+          <div class="panel__body" style="padding:0">
+            <table class="table">
+              <caption class="sr-only">Drift alerts</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Alert</th>
+                  <th scope="col">Case</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Critical CVE on perimeter</strong></td>
+                  <td>CYB-2401</td>
+                  <td>
+                    <div class="actions">
+                      <button type="button" class="btn btn--secondary" style="padding:8px 12px">Open case</button>
+                      <button type="button" class="btn" style="padding:8px 12px">Broker follow-up</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 ENRICH -->
+      <section id="screen-enrich" class="screen" role="tabpanel" aria-labelledby="enrich-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="enrich-heading">4. Signal consensus</h2>
+          <p>One view when Bitsight, SSC, and Cyence disagree.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Keep enrichment adapters; add a consensus row per control theme.</li>
+              <li>Agree, soft disagree, or hard disagree from provider payloads.</li>
+              <li>Hard disagree creates an Evidence conflict and optional broker follow-up.</li>
+              <li>UW override with rationale goes to audit.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Enrichment: signal consensus</h3>
+            <span class="pill pill--soft">New</span>
+          </div>
+          <div class="panel__body" style="padding:0">
+            <table class="table">
+              <caption class="sr-only">Signal consensus by theme</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Theme</th>
+                  <th scope="col">Bitsight</th>
+                  <th scope="col">SSC</th>
+                  <th scope="col">Consensus</th>
+                  <th scope="col">UW</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MFA</strong></td>
+                  <td>Weak</td>
+                  <td>Weak</td>
+                  <td><span class="pill pill--ok">Agree</span></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>EDR</strong></td>
+                  <td>Gap</td>
+                  <td>OK</td>
+                  <td><span class="pill pill--bad">Hard disagree</span></td>
+                  <td>
+                    <label class="label" for="edr-trust">UW choice</label>
+                    <select id="edr-trust" class="field" style="padding:8px 36px 8px 10px;font-size:14px">
+                      <option>Trust Bitsight</option>
+                      <option>Trust SSC</option>
+                      <option selected>Refer</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Perimeter</strong></td>
+                  <td>Watch</td>
+                  <td>Watch</td>
+                  <td><span class="pill pill--warn">Soft disagree</span></td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 ACTUARIAL -->
+      <section id="screen-actuarial" class="screen" role="tabpanel" aria-labelledby="actuarial-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="actuarial-heading">5. Control to $ sensitivity</h2>
+          <p>Toggle controls and see directional ALE / PML move.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Start with illustrative ALE multipliers already in demo risk viz.</li>
+              <li>Toggles for MFA, EDR, backups recompute a local ALE band.</li>
+              <li>When Cyence is live, swap the engine behind the same toggles.</li>
+              <li>Keep an “illustrative” label until partner sign-off.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Risk Analysis: control to $</h3>
+            <span class="pill pill--soft">New</span>
+          </div>
+          <div class="panel__body">
+            <div class="grid-2">
+              <fieldset class="stack" style="border:0;margin:0;padding:0">
+                <legend class="label">Control state</legend>
+                <label class="check"><input type="checkbox" checked /> MFA enforced</label>
+                <label class="check"><input type="checkbox" /> EDR at least 95%</label>
+                <label class="check"><input type="checkbox" checked /> Backups tested</label>
+                <p class="caption">Toggles reflect attested or conceded state.</p>
+              </fieldset>
+              <div class="stack">
+                <div class="grid-3">
+                  <div class="kpi"><strong>£1.8m</strong><span>ALE now</span></div>
+                  <div class="kpi"><strong>£1.1m</strong><span>If EDR on</span></div>
+                  <div class="kpi"><strong>−39%</strong><span>Move</span></div>
+                </div>
+                <p class="caption">Feeds alignment gate and concession sim later.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 CONCESSION -->
+      <section id="screen-concession" class="screen" role="tabpanel" aria-labelledby="concession-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="concession-heading">6. Concession simulator</h2>
+          <p>Estimate waiver impact before UW gives ground.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Reuse Control to $ sensitivity as the calculation spine.</li>
+              <li>Map waiver to subjectivity or load suggestion.</li>
+              <li>Attach output to Broker alignment gate theme 4.</li>
+              <li>Partner loss model later; day one uses directional bands.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Concession simulator</h3>
+            <span class="pill pill--soft">New</span>
+          </div>
+          <div class="panel__body">
+            <div class="grid-2">
+              <div class="stack">
+                <div>
+                  <label class="label" for="floor">Floor</label>
+                  <select id="floor" class="field">
+                    <option selected>EDR at least 95%</option>
+                    <option>MFA privileged</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="concession">Concession</label>
+                  <select id="concession" class="field">
+                    <option selected>Accept 80% + load</option>
+                    <option>Waive this term</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="load">Load cue</label>
+                  <input id="load" class="slider" type="range" min="0" max="100" value="60" aria-valuetext="60 percent" />
+                </div>
+              </div>
+              <div class="stack">
+                <div class="grid-3">
+                  <div class="kpi"><strong>+4pt</strong><span>LR cue</span></div>
+                  <div class="kpi"><strong>Refer</strong><span>Discipline</span></div>
+                  <div class="kpi"><strong>£38k</strong><span>Load cue</span></div>
+                </div>
+                <button type="button" class="btn">Attach to alignment gate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 THREAT -->
+      <section id="screen-threat" class="screen" role="tabpanel" aria-labelledby="threat-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="threat-heading">7. Threat to appetite rule</h2>
+          <p>Draft a guideline into console triage rules.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Ingest threat bulletin (manual paste day one; feed later).</li>
+              <li>Draft triage rule text; UW edits.</li>
+              <li>Approve writes to console triage rules config.</li>
+              <li>Extracted fields show Guideline result on the existing enhance path.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Draft rule from threat</h3>
+            <span class="pill pill--soft">New</span>
+          </div>
+          <div class="panel__body">
+            <div class="grid-2">
+              <div class="stack">
+                <div class="theme is-complete">
+                  <h4>Threat</h4>
+                  <p class="caption">CVE-2026-8841 on VPN gear. Active exploit.</p>
+                </div>
+                <div>
+                  <label class="label" for="rule-draft">Draft rule</label>
+                  <textarea id="rule-draft" class="field">IF vpn_vendor IN (...) AND patch_age_days &gt; 14 THEN Refer + broker follow-up</textarea>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="kpi"><strong>18</strong><span>Open cases hit</span></div>
+                <div class="kpi"><strong>42</strong><span>Bound to watch</span></div>
+                <button type="button" class="btn">Submit for UW approve</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAR ROOM -->
+      <section id="screen-warroom" class="screen" role="tabpanel" aria-labelledby="warroom-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="warroom-heading">War-room</h2>
+          <p>One systemic scenario lights up open cases and the bound book.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Scenario picker (static list day one; partner catalog later).</li>
+              <li>Match scenario tags to vendor or tech on cases and bound book.</li>
+              <li>Actions: broker follow-up, block bind, fan-out tickets.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Event war-room</h3>
+            <span class="pill pill--soft">Extra</span>
+          </div>
+          <div class="panel__body">
+            <label class="label" for="scenario">Scenario</label>
+            <select id="scenario" class="field" style="margin-bottom:12px">
+              <option selected>MSP ransomware, CloudServe-class</option>
+              <option>Cloud region outage</option>
+            </select>
+            <table class="table">
+              <caption class="sr-only">War-room touchpoints</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Touchpoint</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Northwind open</td><td><span class="pill pill--bad">Block bind</span></td></tr>
+                <tr><td>Contoso bound</td><td><span class="pill pill--warn">Drift chase</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RENEWAL -->
+      <section id="screen-renewal" class="screen" role="tabpanel" aria-labelledby="renewal-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="renewal-heading">Renewal stance</h2>
+          <p>Gaps, drift, and losses drive renew, refer, or non-renew.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Score prior open gaps, drift tickets, and loss-run flags.</li>
+              <li>Emit stance plus bullet drivers.</li>
+              <li>Open Broker alignment gate with themes prefilled.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Renewal stance</h3>
+            <span class="pill pill--soft">Extra</span>
+          </div>
+          <div class="panel__body">
+            <div class="grid-3">
+              <div class="kpi"><strong>Refer</strong><span>Stance</span></div>
+              <div class="kpi"><strong>2</strong><span>Prior gaps</span></div>
+              <div class="kpi"><strong>1</strong><span>Drift alerts</span></div>
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <button type="button" class="btn">Open alignment gate</button>
+              <button type="button" class="btn btn--secondary">Broker follow-up</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEER -->
+      <section id="screen-peer" class="screen" role="tabpanel" aria-labelledby="peer-heading" hidden tabindex="0">
+        <div class="lede">
+          <h2 id="peer-heading">Peer PML band</h2>
+          <p>Where this account sits versus peers on partner PML.</p>
+        </div>
+        <details class="build">
+          <summary>How we build this</summary>
+          <div class="build__body">
+            <ol>
+              <li>Needs live Cyence (or similar) peer percentiles.</li>
+              <li>Plot this account versus sector or revenue band.</li>
+              <li>Until live: hide, or show a simulated badge only.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="panel">
+          <div class="panel__bar">
+            <h3>Peer loss band</h3>
+            <span class="pill pill--soft">Extra</span>
+          </div>
+          <div class="panel__body">
+            <div class="dist-row" aria-label="Peer 25th percentile, 0.6 million pounds">
+              <span>Peer p25</span>
+              <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
+              <span class="caption">£0.6m</span>
+            </div>
+            <div class="dist-row" aria-label="This risk, 1.4 million pounds">
+              <span>This risk</span>
+              <div class="bar" aria-hidden="true"><i class="warn" style="width:62%"></i></div>
+              <span class="caption">£1.4m</span>
+            </div>
+            <div class="dist-row" aria-label="Peer 75th percentile, 2.1 million pounds">
+              <span>Peer p75</span>
+              <div class="bar" aria-hidden="true"><i style="width:78%"></i></div>
+              <span class="caption">£2.1m</span>
+            </div>
+            <p class="caption" style="margin-top:8px">Partner-sourced. Not an in-house cat engine.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const ids = [
+        "map",
+        "alignment",
+        "vendor",
+        "drift",
+        "enrich",
+        "actuarial",
+        "concession",
+        "threat",
+        "warroom",
+        "renewal",
+        "peer",
+      ];
+      const tabs = [...document.querySelectorAll('.shell__nav [role="tab"]')];
+      const panels = Object.fromEntries(
+        ids.map((id) => [id, document.getElementById(`screen-${id}`)]),
+      );
+      const live = document.getElementById("screen-live");
+
+      function titleFor(id) {
+        const panel = panels[id];
+        const heading = panel?.querySelector("h2");
+        return heading ? heading.textContent.trim() : id;
+      }
+
+      function show(id, { focusPanel = false } = {}) {
+        ids.forEach((key) => {
+          const panel = panels[key];
+          const on = key === id;
+          panel.hidden = !on;
+          panel.setAttribute("aria-hidden", on ? "false" : "true");
+        });
+
+        tabs.forEach((tab, index) => {
+          const on = tab.dataset.screen === id;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          if (on && focusPanel === false) {
+            /* keep focus on tab when using arrows */
+          }
+        });
+
+        history.replaceState(null, "", `#${id}`);
+        if (live) live.textContent = `Showing ${titleFor(id)}`;
+
+        if (focusPanel) {
+          const panel = panels[id];
+          panel?.focus({ preventScroll: true });
+          panel?.querySelector("h2")?.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function moveTab(current, delta) {
+        const index = tabs.indexOf(current);
+        const next = tabs[(index + delta + tabs.length) % tabs.length];
+        next.focus();
+        show(next.dataset.screen);
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          show(tab.dataset.screen, { focusPanel: true });
+        });
+        tab.addEventListener("keydown", (event) => {
+          switch (event.key) {
+            case "ArrowRight":
+            case "ArrowDown":
+              event.preventDefault();
+              moveTab(tab, 1);
+              break;
+            case "ArrowLeft":
+            case "ArrowUp":
+              event.preventDefault();
+              moveTab(tab, -1);
+              break;
+            case "Home":
+              event.preventDefault();
+              tabs[0].focus();
+              show(tabs[0].dataset.screen);
+              break;
+            case "End":
+              event.preventDefault();
+              tabs[tabs.length - 1].focus();
+              show(tabs[tabs.length - 1].dataset.screen);
+              break;
+            case "Enter":
+            case " ":
+              event.preventDefault();
+              show(tab.dataset.screen, { focusPanel: true });
+              break;
+            default:
+              break;
+          }
+        });
+      });
+
+      const initial = (location.hash || "#map").slice(1);
+      show(ids.includes(initial) ? initial : "map");
+    </script>
+  </body>
+</html>

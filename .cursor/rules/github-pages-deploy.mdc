@@ -1,0 +1,51 @@
+---
+description: Deploy to GitHub Pages when the user asks to push/publish Pages
+alwaysApply: true
+---
+
+# GitHub Pages deploy
+
+When the user asks to push, publish, or deploy to GitHub Pages (or similar wording), deploy immediately to:
+
+**https://birlasoftdemo.github.io/cyber-uw/**
+
+Do not wait for extra confirmation once they ask.
+
+## Deploy procedure
+
+GitHub Pages is served from `origin/main` (built site only). Feature work stays on the feature branch; do **not** merge source into `main`.
+
+1. From the workspace root (current feature branch is fine for the build):
+
+```bash
+VITE_BASE=/cyber-uw/ npm run build
+```
+
+2. Publish `dist/` to `origin/main`:
+
+```bash
+cp dist/index.html dist/404.html
+touch dist/.nojekyll
+# optional: write dist/README.md pointing at the live demo URL
+
+TMP=$(mktemp -d)
+git clone --depth 1 --branch main --single-branch https://github.com/birlasoftdemo/cyber-uw.git "$TMP/pages"
+cd "$TMP/pages"
+find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'README.md' -exec rm -rf {} +
+cp -R "<workspace>/dist/." .
+touch .nojekyll
+cp index.html 404.html
+git add -A
+git commit -m "Deploy <short summary> to GitHub Pages."
+git push origin main
+```
+
+3. Sync local tracking branch and confirm:
+
+```bash
+git fetch origin main
+git branch -f pages-publish origin/main
+gh api repos/birlasoftdemo/cyber-uw/pages --jq '{status,html_url}'
+```
+
+4. Reply with the live URL: https://birlasoftdemo.github.io/cyber-uw/

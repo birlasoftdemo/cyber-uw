@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyber UW · v1 workbench mockups</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Tokens from src/styles/visual-guidelines.css + typography.css + index.css */
+      :root {
+        --vg-navy: #1b1564;
+        --vg-navy-hover: #271e8f;
+        --vg-navy-soft: #f4f3fb;
+        --vg-navy-ring: #938ec7;
+        --vg-red: #ff1f27;
+        --vg-error: #ff565d;
+        --vg-charcoal: #63676a;
+        --vg-canvas: #f2f4f7;
+        --vg-ink: #1a1a1a;
+        --vg-help: #6d7173;
+        --vg-border: #c5c6c7;
+        --vg-pill-ok-bg: #3c923c;
+        --vg-pill-mid-bg: #1a85ff;
+        --vg-pill-bad-bg: #af2922;
+        --vg-status-cr: #32c58b;
+        --vg-status-le: #ff6c54;
+        --field-radius: 0.5rem;
+        --type-body-lg: 20px;
+        --type-body-md: 18px;
+        --type-body-sm: 16px;
+        --type-body-xs: 12px;
+        --type-btn: 14px;
+        --font-ui: "Mulish", ui-sans-serif, system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-size: var(--type-body-sm);
+        line-height: 22px;
+        color: var(--vg-ink);
+        background: var(--vg-canvas);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* —— Shell chrome (workbench page header feel) —— */
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      .shell__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 20px;
+        background: #fff;
+        border-bottom: 1px solid #e6e8eb;
+      }
+      .shell__brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .shell__kicker {
+        margin: 0;
+        font-size: var(--type-body-xs);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--vg-charcoal);
+      }
+      .shell__title {
+        margin: 0;
+        font-size: var(--type-body-lg);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--vg-ink);
+        line-height: 28px;
+      }
+      .shell__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .shell__nav a {
+        text-decoration: none;
+        color: var(--vg-navy);
+        font-size: var(--type-btn);
+        font-weight: 600;
+        line-height: 16px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+      }
+      .shell__nav a:hover { background: var(--vg-navy-soft); }
+      .shell__nav a.is-active {
+        background: var(--vg-navy);
+        color: #fff;
+      }
+      .shell__main {
+        padding: 20px;
+        max-width: 1180px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* —— Type —— */
+      .kicker {
+        margin: 0 0 4px;
+        font-size: var(--type-body-xs);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--vg-charcoal);
+      }
+      .h-panel {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--vg-navy);
+      }
+      .body-sm {
+        margin: 0;
+        font-size: var(--type-body-sm);
+        line-height: 22px;
+        color: var(--vg-ink);
+      }
+      .caption {
+        margin: 0;
+        font-size: var(--type-body-xs);
+        line-height: 18px;
+        color: var(--vg-help);
+      }
+      .label {
+        display: block;
+        margin: 0 0 6px;
+        font-size: var(--type-body-xs);
+        font-weight: 600;
+        color: var(--vg-navy);
+      }
+
+      /* —— Buttons (pill, Mulish 14/16 semibold) —— */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-family: var(--font-ui);
+        font-size: var(--type-btn);
+        font-weight: 600;
+        line-height: 16px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        background: var(--vg-navy);
+        color: #fff;
+      }
+      .btn:hover { background: var(--vg-navy-hover); }
+      .btn--secondary {
+        background: transparent;
+        color: var(--vg-navy);
+        border-color: var(--vg-navy);
+      }
+      .btn--secondary:hover { background: var(--vg-navy-soft); }
+      .btn--ghost {
+        background: transparent;
+        color: var(--vg-navy);
+        border-color: transparent;
+      }
+      .btn--ghost:hover { background: var(--vg-navy-soft); }
+      .btn--danger {
+        background: var(--vg-red);
+        color: #fff;
+      }
+      .btn:disabled {
+        background: #c8c8c8;
+        color: #f7f7f8;
+        border-color: transparent;
+        cursor: not-allowed;
+      }
+
+      /* —— Inputs / selects (8px radius, field border) —— */
+      .field {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--vg-border);
+        border-radius: var(--field-radius);
+        background: #fff;
+        color: var(--vg-ink);
+        font-family: var(--font-ui);
+        font-size: var(--type-body-sm);
+        line-height: 22px;
+        outline: none;
+      }
+      .field:focus {
+        border-color: var(--vg-navy-ring);
+        box-shadow: 0 0 0 3px rgba(39, 30, 143, 0.15);
+      }
+      .field::placeholder { color: #8a8d8f; }
+      select.field {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231b1564' d='M1.4 1.2 6 5.8l4.6-4.6 1.2 1.2L6 8.2.2 2.4z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+      }
+      textarea.field { min-height: 88px; resize: vertical; }
+
+      /* —— Panels / tables —— */
+      .panel {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+      .panel__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: #eef2fb;
+        color: var(--vg-navy);
+      }
+      .panel__body { padding: 16px; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 900px) {
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .table thead {
+        background: var(--vg-charcoal);
+        color: #fff;
+      }
+      .table th {
+        text-align: left;
+        padding: 0.7rem 0.9rem;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .table td {
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid #e6e8eb;
+        vertical-align: top;
+        color: var(--vg-ink);
+      }
+      .table tbody tr:nth-child(even) { background: #fafafa; }
+      .table tbody tr:hover { background: var(--vg-navy-soft); }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+        color: #fff;
+      }
+      .pill--ok { background: var(--vg-pill-ok-bg); }
+      .pill--mid { background: var(--vg-pill-mid-bg); }
+      .pill--bad { background: var(--vg-pill-bad-bg); }
+      .pill--warn { background: var(--vg-status-le); }
+      .pill--soft {
+        background: var(--vg-navy-soft);
+        color: var(--vg-navy);
+      }
+
+      .stepper {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .step {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--vg-charcoal);
+        background: #fff;
+        border: 1px solid #e6e8eb;
+      }
+      .step.is-active {
+        background: var(--vg-navy);
+        color: #fff;
+        border-color: var(--vg-navy);
+      }
+      .step.is-done {
+        background: var(--vg-navy-soft);
+        color: var(--vg-navy);
+        border-color: #c6c4d8;
+      }
+
+      .float-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 12px 16px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+      }
+
+      .swatch-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background: #fff;
+      }
+      .swatch__chip { height: 48px; }
+      .swatch__meta { padding: 8px 10px; }
+      .swatch__meta strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .swatch__meta span {
+        font-size: 11px;
+        color: var(--vg-help);
+      }
+
+      .type-sample {
+        display: grid;
+        gap: 10px;
+        padding: 12px 0;
+      }
+      .type-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eceff3;
+      }
+      .type-row code {
+        font-size: 11px;
+        color: var(--vg-help);
+      }
+
+      .screen { display: none; }
+      .screen.is-visible { display: block; }
+
+      .callout {
+        margin: 0 0 16px;
+        padding: 12px 14px;
+        border-radius: 0.5rem;
+        background: var(--vg-navy-soft);
+        border: 1px solid #c6c4d8;
+        color: var(--vg-navy);
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      .stack { display: grid; gap: 12px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .ideal { color: var(--vg-navy); font-weight: 700; }
+      .detected { font-weight: 600; }
+      .muted { color: var(--vg-help); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="shell__top">
+        <div class="shell__brand">
+          <p class="shell__kicker">Adaptive Cyber Underwriting Intelligence</p>
+          <h1 class="shell__title">v1 workbench mockups</h1>
+        </div>
+        <nav class="shell__nav" aria-label="Mockup screens">
+          <a href="#tokens" class="is-active" data-screen="tokens">Design tokens</a>
+          <a href="#gap" data-screen="gap">F01 Gap board</a>
+          <a href="#guidelines" data-screen="guidelines">F03 Guidelines</a>
+          <a href="#contingency" data-screen="contingency">F02 Contingency</a>
+        </nav>
+      </header>
+
+      <main class="shell__main">
+        <!-- TOKENS -->
+        <section id="screen-tokens" class="screen is-visible" aria-label="Design tokens">
+          <p class="callout">
+            Tokens mirrored from <code>visual-guidelines.css</code>, <code>typography.css</code>, and workbench field/button patterns.
+            Font: <strong>Mulish</strong> only. Buttons: pill. Inputs: 8px radius.
+          </p>
+
+          <div class="panel" style="margin-bottom: 16px">
+            <div class="panel__bar"><h2 class="h-panel">Colour</h2></div>
+            <div class="panel__body">
+              <div class="swatch-row">
+                <div class="swatch"><div class="swatch__chip" style="background:#1b1564"></div><div class="swatch__meta"><strong>Navy primary</strong><span>#1b1564</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#271e8f"></div><div class="swatch__meta"><strong>Navy hover</strong><span>#271e8f</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#f4f3fb"></div><div class="swatch__meta"><strong>Navy soft</strong><span>#f4f3fb</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#f2f4f7"></div><div class="swatch__meta"><strong>Canvas</strong><span>#f2f4f7</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#1a1a1a"></div><div class="swatch__meta"><strong>Ink</strong><span>#1a1a1a</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#63676a"></div><div class="swatch__meta"><strong>Charcoal</strong><span>#63676a</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#ff1f27"></div><div class="swatch__meta"><strong>Danger</strong><span>#ff1f27</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#3c923c"></div><div class="swatch__meta"><strong>Pill OK</strong><span>#3c923c</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#1a85ff"></div><div class="swatch__meta"><strong>Pill mid</strong><span>#1a85ff</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="background:#af2922"></div><div class="swatch__meta"><strong>Pill bad</strong><span>#af2922</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel__bar"><h2 class="h-panel">Typography · Mulish</h2></div>
+              <div class="panel__body type-sample">
+                <div class="type-row"><code>body-lg 20/28 Bold</code><div style="font-size:20px;line-height:28px;font-weight:700">Section title</div></div>
+                <div class="type-row"><code>body-md 18/24</code><div style="font-size:18px;line-height:24px">Supporting statement</div></div>
+                <div class="type-row"><code>body-sm 16/22</code><div style="font-size:16px;line-height:22px">Default body and field text</div></div>
+                <div class="type-row"><code>body-xs 12/18</code><div style="font-size:12px;line-height:18px;color:#6d7173">Help, captions, kickers</div></div>
+                <div class="type-row"><code>button 14/16 Semibold</code><div style="font-size:14px;line-height:16px;font-weight:600;color:#1b1564">Primary action label</div></div>
+                <div class="type-row"><code>label 12 Semibold navy</code><div class="label" style="margin:0">Field label</div></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel__bar"><h2 class="h-panel">Input · Select · Buttons</h2></div>
+              <div class="panel__body stack">
+                <div>
+                  <label class="label" for="demo-input">Insured name</label>
+                  <input class="field" id="demo-input" value="Northwind Logistics Ltd" />
+                </div>
+                <div>
+                  <label class="label" for="demo-select">Appetite result</label>
+                  <select class="field" id="demo-select">
+                    <option>Within Appetite</option>
+                    <option selected>Refer</option>
+                    <option>Decline</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="demo-area">Override rationale</label>
+                  <textarea class="field" id="demo-area" placeholder="Required when overriding AI recommendation"></textarea>
+                </div>
+                <div class="actions">
+                  <button type="button" class="btn">Proceed</button>
+                  <button type="button" class="btn btn--secondary">Refer</button>
+                  <button type="button" class="btn btn--ghost">Cancel</button>
+                  <button type="button" class="btn" disabled>Disabled</button>
+                </div>
+                <p class="caption">Focus ring uses navy-ring #938ec7 · field radius 8px · buttons stay pill-shaped.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- F01 GAP BOARD -->
+        <section id="screen-gap" class="screen" aria-label="Gap board mockup">
+          <div class="stepper" aria-label="Case stages">
+            <span class="step is-done">Intake</span>
+            <span class="step is-done">Risk Analysis</span>
+            <span class="step is-done">Enrichment</span>
+            <span class="step is-active">Evidence</span>
+            <span class="step">Decision</span>
+            <span class="step">Audit</span>
+          </div>
+
+          <p class="callout">
+            <strong>F01 · Attestation vs. signal control check.</strong>
+            Ideal (attested) vs Detected (evidence/signal). Proceed stays locked until each contradiction is resolved or referred.
+          </p>
+
+          <div class="panel">
+            <div class="panel__bar">
+              <h2 class="h-panel">Evidence · Gap board</h2>
+              <span class="pill pill--soft">2 contradictions open</span>
+            </div>
+            <div class="panel__body" style="padding:0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Control</th>
+                    <th>Ideal (attested)</th>
+                    <th>Detected</th>
+                    <th>Result</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>MFA on privileged access</strong></td>
+                    <td class="ideal">Required · Enforced</td>
+                    <td class="detected">Partial · admin SSO only</td>
+                    <td><span class="pill pill--warn">Partially Verified</span></td>
+                    <td>
+                      <select class="field" style="min-width:140px;padding:8px 36px 8px 10px;font-size:14px">
+                        <option>Resolve</option>
+                        <option selected>Refer</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>EDR coverage</strong></td>
+                    <td class="ideal">100% endpoints</td>
+                    <td class="detected">Bitsight: EDR gap on 18% hosts</td>
+                    <td><span class="pill pill--bad">Contradicted</span></td>
+                    <td>
+                      <select class="field" style="min-width:140px;padding:8px 36px 8px 10px;font-size:14px">
+                        <option>Resolve</option>
+                        <option selected>Refer</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Offline backups tested</strong></td>
+                    <td class="ideal">Quarterly drill</td>
+                    <td class="detected">IRP + drill log verified</td>
+                    <td><span class="pill pill--ok">Verified</span></td>
+                    <td>
+                      <select class="field" style="min-width:140px;padding:8px 36px 8px 10px;font-size:14px">
+                        <option selected>Signed off</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Incident response retainer</strong></td>
+                    <td class="ideal">Named panel firm</td>
+                    <td class="detected">Missing evidence</td>
+                    <td><span class="pill pill--mid">Missing Evidence</span></td>
+                    <td>
+                      <select class="field" style="min-width:140px;padding:8px 36px 8px 10px;font-size:14px">
+                        <option>Resolve</option>
+                        <option selected>Refer</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="float-bar">
+            <p class="caption">Proceed blocked until open contradictions are resolved or referred · Audit writes actor + action.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--secondary">Save draft</button>
+              <button type="button" class="btn" disabled>Proceed</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- F03 GUIDELINES -->
+        <section id="screen-guidelines" class="screen" aria-label="Guideline matrix mockup">
+          <div class="stepper">
+            <span class="step is-active">Intake</span>
+            <span class="step">Risk Analysis</span>
+            <span class="step">Enrichment</span>
+            <span class="step">Evidence</span>
+            <span class="step">Decision</span>
+            <span class="step">Audit</span>
+          </div>
+
+          <p class="callout">
+            <strong>F03 · Instant guideline pass/fail.</strong>
+            Same charcoal table header and Mulish field styling as the workbench — no separate “admin dropdown” look.
+          </p>
+
+          <div class="grid-2" style="margin-bottom:16px">
+            <div>
+              <label class="label" for="g-filter">Show</label>
+              <select class="field" id="g-filter">
+                <option>All rules</option>
+                <option selected>Fails only</option>
+                <option>Passes only</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="g-search">Search controls</label>
+              <input class="field" id="g-search" placeholder="MFA, revenue, territory…" />
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__bar">
+              <h2 class="h-panel">Guideline validation</h2>
+              <span class="pill pill--bad">3 fail</span>
+            </div>
+            <div class="panel__body" style="padding:0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Guideline</th>
+                    <th>Application answer</th>
+                    <th>Result</th>
+                    <th>Next step</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Named broker required before scoping</strong></td>
+                    <td>Broker: —</td>
+                    <td><span class="pill pill--bad">Fail</span></td>
+                    <td><button type="button" class="btn btn--secondary" style="padding:8px 12px">Request info</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>MFA required for remote access</strong></td>
+                    <td>MFA: Yes — authenticator</td>
+                    <td><span class="pill pill--ok">Pass</span></td>
+                    <td><span class="muted">—</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Revenue within programme band</strong></td>
+                    <td>£420m (band max £250m)</td>
+                    <td><span class="pill pill--bad">Fail</span></td>
+                    <td><button type="button" class="btn btn--secondary" style="padding:8px 12px">Refer</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>No sanctioned territory exposure</strong></td>
+                    <td>Territories: UK, EU, US</td>
+                    <td><span class="pill pill--ok">Pass</span></td>
+                    <td><span class="muted">—</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="float-bar">
+            <p class="caption">Fails cite rule IDs in audit · Completeness gate still applies (≥80%).</p>
+            <div class="actions">
+              <button type="button" class="btn btn--secondary">Chase broker</button>
+              <button type="button" class="btn" disabled>Proceed</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- F02 CONTINGENCY -->
+        <section id="screen-contingency" class="screen" aria-label="Contingency loop mockup">
+          <div class="stepper">
+            <span class="step is-done">Intake</span>
+            <span class="step is-done">Risk Analysis</span>
+            <span class="step is-active">Enrichment</span>
+            <span class="step">Evidence</span>
+            <span class="step">Decision</span>
+            <span class="step">Audit</span>
+          </div>
+
+          <p class="callout">
+            <strong>F02 · Pre-bind remediation workflow.</strong>
+            Left: open contingencies. Right: chase / clear. Uses the same select + pill language as case Actions — not a custom dropdown skin.
+          </p>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel__bar">
+                <h2 class="h-panel">Open contingencies</h2>
+                <span class="pill pill--warn">2 blocking</span>
+              </div>
+              <div class="panel__body" style="padding:0">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Finding</th>
+                      <th>Severity</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Critical RDP exposure</strong><br /><span class="caption">Partner scan · needs remediation</span></td>
+                      <td><span class="pill pill--bad">Blocking</span></td>
+                      <td>Awaiting broker</td>
+                    </tr>
+                    <tr>
+                      <td><strong>EDR coverage shortfall</strong><br /><span class="caption">Gap board referred</span></td>
+                      <td><span class="pill pill--bad">Blocking</span></td>
+                      <td>Remediation in progress</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Missing IR retainer letter</strong></td>
+                      <td><span class="pill pill--mid">Advisory</span></td>
+                      <td>Info requested</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__bar"><h2 class="h-panel">Chase & clear</h2></div>
+              <div class="panel__body stack">
+                <div>
+                  <label class="label" for="c-item">Contingency</label>
+                  <select class="field" id="c-item">
+                    <option selected>Critical RDP exposure</option>
+                    <option>EDR coverage shortfall</option>
+                    <option>Missing IR retainer letter</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="c-status">Ops status</label>
+                  <select class="field" id="c-status">
+                    <option>Awaiting broker</option>
+                    <option selected>Remediation in progress</option>
+                    <option>Ready to re-enrich</option>
+                    <option>Cleared</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="c-note">Broker note</label>
+                  <textarea class="field" id="c-note">Please close public RDP and confirm with a rescan. Bind remains blocked until cleared.</textarea>
+                </div>
+                <div class="actions">
+                  <button type="button" class="btn btn--secondary">Send chase</button>
+                  <button type="button" class="btn">Re-enrich</button>
+                </div>
+                <p class="caption">Approve on Decision stays disabled while any Blocking contingency is open, unless override + rationale.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-bar">
+            <p class="body-sm" style="margin:0"><strong>Decision preview:</strong> <span class="pill pill--soft">Approve blocked · 2 contingencies</span></p>
+            <div class="actions">
+              <button type="button" class="btn btn--ghost">View referral inbox</button>
+              <button type="button" class="btn" disabled>Approve</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const links = document.querySelectorAll(".shell__nav a");
+      const screens = {
+        tokens: document.getElementById("screen-tokens"),
+        gap: document.getElementById("screen-gap"),
+        guidelines: document.getElementById("screen-guidelines"),
+        contingency: document.getElementById("screen-contingency"),
+      };
+
+      function show(id) {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle("is-visible", key === id);
+        });
+        links.forEach((a) => a.classList.toggle("is-active", a.dataset.screen === id));
+      }
+
+      links.forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          show(a.dataset.screen);
+          history.replaceState(null, "", a.getAttribute("href"));
+        });
+      });
+
+      const initial = (location.hash || "#tokens").slice(1);
+      if (screens[initial]) show(initial);
+    </script>
+  </body>
+</html>

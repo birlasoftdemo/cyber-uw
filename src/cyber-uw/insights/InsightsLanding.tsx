@@ -71,7 +71,6 @@ export function InsightsLanding({ onOpenCase, personaLens = 'underwriter' }: Pro
       <div className="mx-auto w-full max-w-[1600px] px-4 py-5 md:px-6 md:py-6">
         <div className="mt-0 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <HeroKpiTile
-           
             title="Median days to decision-ready"
             value={`${heroKpis.medianDaysToDecision}`}
             status="on-track"
@@ -88,7 +87,6 @@ export function InsightsLanding({ onOpenCase, personaLens = 'underwriter' }: Pro
             }
           />
           <HeroKpiTile
-            
             title="Document Completion"
             value={`${heroKpis.signalCompletenessHealth}%`}
             status="watch"
@@ -104,7 +102,6 @@ export function InsightsLanding({ onOpenCase, personaLens = 'underwriter' }: Pro
             }
           />
           <HeroKpiTile
-            
             title="Pipeline Limit (Active)"
             value={
               limitCountMode
@@ -131,7 +128,6 @@ export function InsightsLanding({ onOpenCase, personaLens = 'underwriter' }: Pro
             }
           />
           <HeroKpiTile
-            
             title="Critical Gaps"
             value={String(heroKpis.gapBlockedBacklog)}
             status="action"
