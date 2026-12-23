@@ -595,9 +595,6 @@ export function DocSheetExtractedFields({
           <tbody>
             {groups.map((group) => {
               const open = Boolean(openGroups[group.id])
-              const reviewCount = group.fields.filter(
-                (field) => field.reviewStatus === 'pending' || field.reviewStatus === 'empty',
-              ).length
               const panelId = `extract-${docId}-${group.id.replace(/\s+/g, '-').toLowerCase()}`
               return (
                 <Fragment key={group.id}>
@@ -618,14 +615,6 @@ export function DocSheetExtractedFields({
                           aria-hidden
                         />
                         <span>{group.id}</span>
-                        <span className="doc-extract__group-count">
-                          {group.fields.length} {group.fields.length === 1 ? 'field' : 'fields'}
-                        </span>
-                        {reviewCount > 0 ? (
-                          <span className="doc-extract__group-review">
-                            {reviewCount} need{reviewCount === 1 ? 's' : ''} review
-                          </span>
-                        ) : null}
                       </button>
                     </td>
                   </tr>
