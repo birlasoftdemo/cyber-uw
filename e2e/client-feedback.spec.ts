@@ -64,9 +64,10 @@ test.describe('Client feedback demo', () => {
     await expect(page.getByText('Duplicate Docs Check', { exact: true })).toBeVisible()
     await expect(page.getByText('Complete', { exact: true }).first()).toBeVisible()
     await expect(page.getByText('Broker Follow-ups', { exact: true })).toHaveCount(0)
-    await expect(page.getByRole('columnheader', { name: /broker follow-up/i })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Explain Confidence/i })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Explain Completeness/i })).toBeVisible()
+    await expect(page.getByRole('columnheader', { name: /document details/i })).toHaveCount(0)
+    await expect(page.getByRole('columnheader', { name: /^document$/i })).toHaveCount(0)
+    await expect(page.getByRole('tab', { name: 'Cyber Application' })).toBeVisible()
+    await expect(page.getByRole('tab', { name: 'Broker Correspondence' })).toBeVisible()
     await expect(page.getByRole('columnheader', { name: /duplicate check/i })).toHaveCount(0)
     await expect(page.getByRole('columnheader', { name: /^insured$/i })).toHaveCount(0)
     await expect(page.getByRole('columnheader', { name: /^broker$/i })).toHaveCount(0)
@@ -85,8 +86,9 @@ test.describe('Client feedback demo', () => {
       }),
     ).toBeVisible()
     await expect(page.getByRole('heading', { name: /Integration Status/i })).toHaveCount(0)
-    await expect(page.getByText('Required').first()).toBeVisible()
-    await expect(page.getByText('Not Required').first()).toBeVisible()
+    await page.getByRole('tab', { name: 'Cyber Application' }).click()
+    await expect(page.locator('.spec-grid--extract .doc-extract__group-btn').first()).toHaveText(/Applicant/)
+    await expect(page.locator('.spec-grid--extract .doc-extract__group-btn[aria-expanded="true"]')).toHaveCount(0)
     await expect(page.locator('.spec-grid__total')).toHaveCount(0)
     await page.screenshot({
       path: path.join(shotDir, `${testInfo.project.name}-03-intake.png`),
