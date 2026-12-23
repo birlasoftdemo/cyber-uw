@@ -7,7 +7,7 @@ export const CYBER_FLOW_STAGES = [
   {
     key: 'intake',
     title: 'New Submission',
-    subtext: 'Submission overview',
+    subtext: 'Cyber submission overview',
     pain: 'P2.1 · P2.6 · P2.7',
   },
   {

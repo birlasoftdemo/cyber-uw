@@ -55,7 +55,7 @@ test.describe('Client feedback demo', () => {
     })
 
     await goJourney(page, 'Intake')
-    await expect(page.getByRole('heading', { name: /submission overview/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /cyber submission overview/i })).toBeVisible()
     await expect(page.getByRole('tab', { name: /basic information/i })).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Intake', exact: true })).toBeVisible()
     await expect(page.getByLabel('Intake metrics')).toBeVisible()

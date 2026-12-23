@@ -49,7 +49,7 @@ export function NewSubmissionOverview({ c }: { c: CyberCase }) {
   return (
     <section className="ns-overview">
       <header className="ns-overview__head">
-        <h4>Submission Overview</h4>
+        <h4>Cyber Submission Overview</h4>
       </header>
       <div className="ns-overview__hero">
         <div>
