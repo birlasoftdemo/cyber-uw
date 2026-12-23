@@ -1,5 +1,5 @@
-import { Eye } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { ChevronDown, Eye } from 'lucide-react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { openPackageDocument } from '../data/dossierPackage'
 import { lossRunForCase } from '../data/lossRunDemo'
 import { useCyberUwStore, type SubmissionInfoInput } from '../store/cyberUwStore'
@@ -21,6 +21,8 @@ interface DocField {
   edit: string
   kind: FieldKind
   readOnly?: boolean
+  /** Accordion section this row belongs to. */
+  group: string
   /** Pending Review or Field Empty — drives highlight + value chrome. */
   reviewStatus?: Exclude<FieldReviewStatus, null>
 }
@@ -127,7 +129,7 @@ function reviewStatusFor(value: string): Exclude<FieldReviewStatus, null> | unde
   return undefined
 }
 
-function textField(key: string, label: string, value: string, readOnly = false): DocField {
+function textField(key: string, label: string, value: string, readOnly = false): Omit<DocField, 'group'> {
   const shown = value.trim() || EMPTY
   return {
     key,
@@ -137,6 +139,62 @@ function textField(key: string, label: string, value: string, readOnly = false):
     kind: 'text',
     readOnly,
     reviewStatus: reviewStatusFor(shown),
+  }
+}
+
+function groupForField(docId: string, key: string): string {
+  switch (docId) {
+    case 'cyber-app':
+      switch (key) {
+        case 'insuredName':
+        case 'organization':
+        case 'address1':
+        case 'city':
+        case 'state':
+        case 'postal':
+        case 'sector':
+        case 'tenure':
+        case 'description':
+          return 'Applicant'
+        case 'lobName':
+        case 'productName':
+        case 'limitRequested':
+        case 'effective':
+        case 'expiration':
+        case 'businessType':
+        case 'priority':
+          return 'Coverage'
+        default:
+          return 'Applicant'
+      }
+    case 'infosec':
+      switch (key) {
+        case 'infosecOwner':
+        case 'infosecEmail':
+          return 'Contact'
+        default:
+          return 'Controls'
+      }
+    case 'irp':
+      switch (key) {
+        case 'irpOwner':
+        case 'irpEmail':
+          return 'Contact'
+        default:
+          return 'Plan'
+      }
+    case 'loss-runs':
+      return key.startsWith('loss-') ? 'Claims' : 'Summary'
+    case 'broker-corr':
+      switch (key) {
+        case 'brokerFollowUp':
+        case 'brokerChannel':
+          return 'Follow-up'
+        default:
+          return 'Broker'
+      }
+    default:
+      return 'Submission'
   }
 }
 
@@ -182,8 +240,7 @@ function signalAnswer(c: CyberCase, pattern: RegExp, fallback: string) {
   return hit?.answer?.trim() || fallback
 }
 
-/** Extracted fields scoped to each intake document type. */
-export function fieldsForIntakeDoc(c: CyberCase, docId: string): DocField[] {
+function fieldsForIntakeDocUngrouped(c: CyberCase, docId: string): Omit<DocField, 'group'>[] {
   const extras = readExtras(c)
   const address = splitAddress(c.insuredAddress)
   const contact = brokerContact(c.broker)
@@ -316,6 +373,14 @@ export function fieldsForIntakeDoc(c: CyberCase, docId: string): DocField[] {
   }
 }
 
+/** Extracted fields scoped to each intake document type. */
+export function fieldsForIntakeDoc(c: CyberCase, docId: string): DocField[] {
+  return fieldsForIntakeDocUngrouped(c, docId).map((field) => ({
+    ...field,
+    group: groupForField(docId, field.key),
+  }))
+}
+
 function draftFrom(fields: DocField[]): Record<string, string> {
   return Object.fromEntries(fields.map((field) => [field.key, field.edit]))
 }
@@ -423,12 +488,28 @@ export function DocSheetExtractedFields({
   const sourceDoc = useMemo(() => sourceDocForIntake(c, docId), [c, docId])
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState<Record<string, string>>({})
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({})
   useEffect(() => {
     setEditing(false)
     setDraft({})
+    setOpenGroups({})
   }, [c.id, docId])
 
   const editable = fields.some((field) => !field.readOnly)
+  const groups = useMemo(() => {
+    const order: string[] = []
+    const byGroup = new Map<string, DocField[]>()
+    for (const field of fields) {
+      const bucket = byGroup.get(field.group)
+      if (bucket) {
+        bucket.push(field)
+      } else {
+        byGroup.set(field.group, [field])
+        order.push(field.group)
+      }
+    }
+    return order.map((id) => ({ id, fields: byGroup.get(id) ?? [] }))
+  }, [fields])
 
   const save = () => {
     const value = (key: string, fallback: string) => (draft[key] ?? fallback).trim()
@@ -475,6 +556,7 @@ export function DocSheetExtractedFields({
     saveSubmissionInfo(c.id, input)
     setAnswerOverride(c.id, EXTRA_KEY, JSON.stringify(extras))
     setEditing(false)
+    setOpenGroups({})
   }
 
   return (
@@ -488,6 +570,7 @@ export function DocSheetExtractedFields({
               onClick={() => {
                 setDraft(draftFrom(fields))
                 setEditing(true)
+                setOpenGroups(Object.fromEntries(groups.map((group) => [group.id, true])))
               }}
             >
               Edit
@@ -510,24 +593,71 @@ export function DocSheetExtractedFields({
             </tr>
           </thead>
           <tbody>
-            {fields.map((field) => {
-              const highlight =
-                field.reviewStatus === 'pending' || field.reviewStatus === 'empty'
+            {groups.map((group) => {
+              const open = Boolean(openGroups[group.id])
+              const reviewCount = group.fields.filter(
+                (field) => field.reviewStatus === 'pending' || field.reviewStatus === 'empty',
+              ).length
+              const panelId = `extract-${docId}-${group.id.replace(/\s+/g, '-').toLowerCase()}`
               return (
-                <tr key={field.key} className={highlight ? 'spec-grid__row--review' : undefined}>
-                  <td>
-                    <strong>{field.label}</strong>
-                  </td>
-                  <td>
-                    <FieldControl
-                      field={field}
-                      value={draft[field.key] ?? field.edit}
-                      editing={editing}
-                      onChange={(next) => setDraft((current) => ({ ...current, [field.key]: next }))}
-                      onOpenSource={() => openPackageDocument(sourceDoc)}
-                    />
-                  </td>
-                </tr>
+                <Fragment key={group.id}>
+                  <tr className={`doc-extract__group${open ? ' doc-extract__group--open' : ''}`}>
+                    <td colSpan={2}>
+                      <button
+                        type="button"
+                        className="doc-extract__group-btn"
+                        aria-expanded={open}
+                        aria-controls={panelId}
+                        onClick={() =>
+                          setOpenGroups((current) => ({ ...current, [group.id]: !current[group.id] }))
+                        }
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={open ? 'is-open' : ''}
+                          aria-hidden
+                        />
+                        <span>{group.id}</span>
+                        <span className="doc-extract__group-count">
+                          {group.fields.length} {group.fields.length === 1 ? 'field' : 'fields'}
+                        </span>
+                        {reviewCount > 0 ? (
+                          <span className="doc-extract__group-review">
+                            {reviewCount} need{reviewCount === 1 ? 's' : ''} review
+                          </span>
+                        ) : null}
+                      </button>
+                    </td>
+                  </tr>
+                  {open
+                    ? group.fields.map((field) => {
+                        const highlight =
+                          field.reviewStatus === 'pending' || field.reviewStatus === 'empty'
+                        return (
+                          <tr
+                            key={field.key}
+                            id={field.key === group.fields[0]?.key ? panelId : undefined}
+                            className={highlight ? 'spec-grid__row--review' : undefined}
+                          >
+                            <td>
+                              <strong>{field.label}</strong>
+                            </td>
+                            <td>
+                              <FieldControl
+                                field={field}
+                                value={draft[field.key] ?? field.edit}
+                                editing={editing}
+                                onChange={(next) =>
+                                  setDraft((current) => ({ ...current, [field.key]: next }))
+                                }
+                                onOpenSource={() => openPackageDocument(sourceDoc)}
+                              />
+                            </td>
+                          </tr>
+                        )
+                      })
+                    : null}
+                </Fragment>
               )
             })}
           </tbody>
