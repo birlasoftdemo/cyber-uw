@@ -2832,6 +2832,45 @@
   background: #fff;
 }
 
+.intake-extract {
+  margin-top: 12px;
+  border: 1px solid #d5e0ee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.intake-doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  background: #dbe7f6;
+}
+
+.intake-doc-tabs__tab {
+  flex: 1 1 9rem;
+  border: 0;
+  background: transparent;
+  color: #0e4e99;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.7rem 0.55rem;
+  cursor: pointer;
+}
+
+.intake-doc-tabs__tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px #0e4e99;
+}
+
+.intake-doc-tabs__tab--active {
+  background: #0e4e99;
+  color: #fff;
+}
+
 .doc-extract {
   background: #f8fafc;
 }
