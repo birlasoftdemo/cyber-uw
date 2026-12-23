@@ -2904,19 +2904,6 @@
   transform: rotate(180deg);
 }
 
-.spec-grid--extract .doc-extract__group-count {
-  margin-left: auto;
-  color: #5c6570;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.spec-grid--extract .doc-extract__group-review {
-  color: #af2922;
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .spec-grid__row--toggle {
   cursor: pointer;
 }
