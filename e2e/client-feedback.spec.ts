@@ -70,6 +70,14 @@ test.describe('Client feedback demo', () => {
     await expect(page.getByRole('columnheader', { name: /duplicate check/i })).toHaveCount(0)
     await expect(page.getByRole('columnheader', { name: /^insured$/i })).toHaveCount(0)
     await expect(page.getByRole('columnheader', { name: /^broker$/i })).toHaveCount(0)
+    await expect(page.locator('.spec-grid--extract .doc-extract__group-btn').first()).toBeVisible()
+    await expect(page.locator('.spec-grid--extract .doc-extract__group-btn[aria-expanded="true"]')).toHaveCount(0)
+    await expect(page.locator('.spec-grid--extract .spec-grid__row--review')).toHaveCount(0)
+    const extractGroups = page.locator('.spec-grid--extract .doc-extract__group-btn')
+    const extractGroupCount = await extractGroups.count()
+    for (let i = 0; i < extractGroupCount; i += 1) {
+      await extractGroups.nth(i).click()
+    }
     await expect(page.locator('.spec-grid--extract .spec-grid__row--review').first()).toBeVisible()
     await expect(
       page.locator('.spec-grid--extract .spec-grid__row--review').getByRole('button', {
